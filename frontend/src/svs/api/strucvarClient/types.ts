@@ -75,19 +75,9 @@ export class AcmgRating$Type {
    * @returns internal representation
    */
   fromJson(json: AcmgRating$Api): AcmgRating {
-    let sv_type: 'DEL' | 'DUP' | 'INV'
-    if (
-      json.sv_type === 'DEL' ||
-      json.sv_type === 'DUP' ||
-      json.sv_type === 'INV'
-    ) {
-      sv_type = json.sv_type
-    } else {
-      throw new Error(`Unknown sv_type: ${json.sv_type}`)
-    }
     return {
       ...new LinearStrucvarImpl(
-        sv_type,
+        json.sv_type as 'DEL' | 'DUP' | 'INV',
         json.release === 'GRCh37' ? 'grch37' : 'grch38',
         json.chromosome,
         json.start,
