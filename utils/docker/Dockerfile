@@ -32,6 +32,9 @@ FROM node-deps AS node-build
 
 COPY frontend/ frontend/
 
+# The build needs about as much heap as Node's default limit (2 GB) allows.
+ENV NODE_OPTIONS=--max-old-space-size=4096
+
 RUN npm run build --prefix frontend/
 
 
