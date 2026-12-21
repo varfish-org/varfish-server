@@ -1,12 +1,24 @@
+import re
+from wsgiref.handlers import format_date_time
+
 import cattr
 from django.shortcuts import reverse
+from django.test import RequestFactory, SimpleTestCase
+from django.utils import timezone
+import requests
+from requests_http_signature import HTTPSignatureAuth
 
 from variants.tests.factories import SmallVariantFactory
 from variants.tests.helpers import ApiViewTestBase
 
 from ..models import Site
 from ..models_api import BeaconAlleleRequest
-from .factories import ConsortiumAssignmentFactory, ConsortiumWithLocalAndRemoteSiteFactory
+from ..views_api import _header_canonical, _SignedSiteAuthentication
+from .factories import (
+    ConsortiumAssignmentFactory,
+    ConsortiumWithLocalAndRemoteSiteFactory,
+    SiteFactory,
+)
 from .test_permissions_api import AcceptHeaderMixin
 
 
@@ -89,3 +101,70 @@ class TestBeaconQueryApiView(AcceptHeaderMixin, ApiViewTestBase):
                 "exists": False,
             },
         )
+
+
+class TestSignedSiteAuthentication(SimpleTestCase):
+    """Signature verification of requests as signed by ``BeaconInfoAjaxView``/``BeaconQueryAjaxView``."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.remote_site = SiteFactory.build(role=Site.REMOTE)
+        cls.other_site = SiteFactory.build(role=Site.REMOTE)
+
+    def _signed_request(self, *, key, algorithm, user="jdoe", headers=("date", "x-beacon-user")):
+        prepared = requests.Request(
+            "GET",
+            "https://beacon.example.com/beaconsite/endpoint/",
+            headers={"X-Beacon-User": user, "Date": format_date_time(timezone.now().timestamp())},
+        ).prepare()
+        HTTPSignatureAuth(
+            key=key.encode("utf-8"),
+            key_id=self.remote_site.identifier,
+            algorithm=algorithm,
+            headers=list(headers),
+        )(prepared)
+        return RequestFactory().get(
+            "/beaconsite/endpoint/",
+            **{_header_canonical(k): v for k, v in prepared.headers.items()},
+        )
+
+    def _is_valid(self, request):
+        return _SignedSiteAuthentication().is_signature_valid(self.remote_site, request)
+
+    def test_rsa_sha256_valid(self):
+        request = self._signed_request(key=self.remote_site.private_key, algorithm="rsa-sha256")
+        self.assertTrue(self._is_valid(request))
+
+    def test_rsa_sha512_valid(self):
+        request = self._signed_request(key=self.remote_site.private_key, algorithm="rsa-sha512")
+        self.assertTrue(self._is_valid(request))
+
+    def test_tampered_header_invalid(self):
+        request = self._signed_request(key=self.remote_site.private_key, algorithm="rsa-sha256")
+        request.META[_header_canonical("X-Beacon-User")] = "mallory"
+        self.assertFalse(self._is_valid(request))
+
+    def test_other_key_invalid(self):
+        request = self._signed_request(key=self.other_site.private_key, algorithm="rsa-sha256")
+        self.assertFalse(self._is_valid(request))
+
+    def test_hmac_with_public_key_invalid(self):
+        request = self._signed_request(key=self.remote_site.public_key, algorithm="hmac-sha256")
+        self.assertFalse(self._is_valid(request))
+
+    def test_missing_signature_parameter_invalid(self):
+        request = self._signed_request(key=self.remote_site.private_key, algorithm="rsa-sha256")
+        authorization = _header_canonical("Authorization")
+        request.META[authorization] = re.sub(
+            r',?signature="[^"]*"', "", request.META[authorization]
+        )
+        self.assertFalse(self._is_valid(request))
+
+    def test_signed_request_target_invalid(self):
+        request = self._signed_request(
+            key=self.remote_site.private_key,
+            algorithm="rsa-sha256",
+            headers=("(request-target)", "date", "x-beacon-user"),
+        )
+        self.assertFalse(self._is_valid(request))

@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "2851aa90c3deb1a475aa5887f52bc8066f8d132d716a03303e8ee29482b3c720"
+            "sha256": "7123f1d7b592d3e57bbf97eac14ecc8f261449ad9b30fadf643613e5064babeb"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -967,13 +967,6 @@
             "markers": "python_version >= '3.8'",
             "version": "==3.15.2"
         },
-        "djangorestframework-httpsignature": {
-            "hashes": [
-                "sha256:5006ab9cda6891cf030b27c92badf22c460a3eb1a8d11b13eac8f95da9c26b06"
-            ],
-            "index": "pypi",
-            "version": "==1.0.0"
-        },
         "djproxy": {
             "hashes": [
                 "sha256:3152528ea85a3fcfbe518fb1523dd7df1aa1080864f72d323b2ee0b8de19c137",
@@ -1257,14 +1250,6 @@
             ],
             "markers": "python_version >= '3.8'",
             "version": "==1.0.9"
-        },
-        "httpsig": {
-            "hashes": [
-                "sha256:71d6d50246129c4f7cfec20f5e57e351d2b8492d631cc2aa967914acf91f6ce6",
-                "sha256:ce3ebd489a9b3325810adf0f4992718a3c931d026fe04cafc1177c24be1ec4d3"
-            ],
-            "index": "pypi",
-            "version": "==1.3.0"
         },
         "httpx": {
             "hashes": [
@@ -2455,6 +2440,7 @@
                 "sha256:e3f2d0aaf8080bda0587d58fc9fe4766e012441e2eed4269a77de6aea981c8be",
                 "sha256:eb8f24adb74984aa0e5d07a2368ad95276cf38051fe2dc6605cbcf482e04f2a7"
             ],
+            "index": "pypi",
             "markers": "python_version >= '2.7' and python_version not in '3.0, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6'",
             "version": "==3.23.0"
         },
