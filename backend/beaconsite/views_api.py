@@ -1,9 +1,12 @@
+import base64
 import re
 
+from Crypto.Hash import SHA256, SHA512
+from Crypto.PublicKey import RSA
+from Crypto.Signature import pkcs1_15
 import cattr
 from django.utils import timezone
 from django.utils.http import parse_http_date
-from httpsig import HeaderVerifier
 from rest_framework import authentication, exceptions
 from rest_framework.permissions import BasePermission
 from rest_framework.response import Response
@@ -34,6 +37,35 @@ def _header_canonical(header_name):
     elif header_name == "content-length":
         return "CONTENT-LENGTH"
     return "HTTP_%s" % header_name.replace("-", "_").upper()
+
+
+#: Signature algorithms accepted from remote sites, with the hash each one uses.  The algorithm
+#: is taken from the request, so only algorithms that verify against the site's public key may
+#: be listed here.
+_HASH_BY_ALGORITHM = {"rsa-sha256": SHA256, "rsa-sha512": SHA512}
+
+
+def _is_rsa_signature_valid(algorithm, signed_headers, header_values, signature, public_key):
+    """Return whether ``signature`` is a valid draft-cavage HTTP signature over ``signed_headers``.
+
+    ``header_values`` maps the lowercase header names to their values in the request.
+    """
+    hash_module = _HASH_BY_ALGORITHM.get(algorithm)
+    if hash_module is None or signature is None:
+        return False
+    lines = []
+    for name in signed_headers:
+        value = header_values.get(name)
+        if value is None:
+            return False
+        lines.append(f"{name}: {value}")
+    digest = hash_module.new("\n".join(lines).encode("utf-8"))
+    verifier = pkcs1_15.new(RSA.import_key(public_key))
+    try:
+        verifier.verify(digest, base64.b64decode(signature, validate=True))
+    except ValueError:  # also raised for invalid base64
+        return False
+    return True
 
 
 class _SignedSiteAuthentication(authentication.BaseAuthentication):
@@ -91,20 +123,18 @@ class _SignedSiteAuthentication(authentication.BaseAuthentication):
 
     def is_signature_valid(self, site, request):
         """Return whether the request signature is valid for ``site``."""
-        secret = site.private_key if site.is_key_algo_symmetric() else site.public_key
-
         x = _header_canonical("Authorization")
         sent_signature = request.META.get(x)
         signature_headers = self.get_headers_from_signature(sent_signature)
         if len({"date", "x-beacon-user"} & set(signature_headers)) != 2:
             raise exceptions.AuthenticationFailed("Headers Date and X-Beacon-User must be signed")
-        if "authorization" not in signature_headers:
-            signature_headers += ["authorization"]
-        headers_to_sign = self.build_dict_to_verify(request, signature_headers)
-
-        # Sign string and compare.
-        verifier = HeaderVerifier(headers=headers_to_sign, secret=secret)
-        return verifier.verify()
+        return _is_rsa_signature_valid(
+            algorithm=self.get_algorithm_from_signature(sent_signature),
+            signed_headers=signature_headers,
+            header_values=self.build_dict_to_verify(request, signature_headers),
+            signature=self.get_signature_from_signature_string(sent_signature),
+            public_key=site.public_key,
+        )
 
     def authenticate(self, request):
         # Check if request has a "Signature" request header.

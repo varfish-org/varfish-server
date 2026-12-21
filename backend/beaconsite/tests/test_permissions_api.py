@@ -1,13 +1,13 @@
 import datetime
-import urllib
 from wsgiref.handlers import format_date_time
 
 from Crypto.PublicKey import RSA
 import cattr
 from django.shortcuts import reverse
 from django.utils import timezone
-import httpsig
 from projectroles.tests.test_permissions_api import ProjectAPIPermissionTestBase
+import requests
+from requests_http_signature import HTTPSignatureAuth
 
 from variants.tests.factories import SmallVariantFactory
 
@@ -27,19 +27,21 @@ class AcceptHeaderMixin:
     # TODO: this should not be necessary but accept header is always generated in tests
     # TODO: but we need a way to spike in keyword arguments into the header.
     def get_accept_header(self, media_type, version):
-        hs = httpsig.HeaderSigner(
-            self.remote_site.identifier,
-            self.get_private_key(),
+        prepared = requests.Request(
+            "GET",
+            self.remote_site.entrypoint_url,
+            headers={
+                "X-Beacon-User": "jdoe",
+                "Date": format_date_time(self.get_date().timestamp()),
+            },
+        ).prepare()
+        HTTPSignatureAuth(
+            key=str(self.get_private_key()).encode("utf-8"),
+            key_id=self.remote_site.identifier,
             algorithm="rsa-sha256",
             headers=["date", "x-beacon-user"],
-        )
-        header = {
-            "X-Beacon-User": "jdoe",
-            "Date": format_date_time(self.get_date().timestamp()),
-        }
-        entrypoint_url = urllib.parse.urlsplit(self.remote_site.entrypoint_url)
-        signed_headers_dict = hs.sign(header, method="GET", path=entrypoint_url.path)
-        return {_header_canonical(k): v for k, v in signed_headers_dict.items()}
+        )(prepared)
+        return {_header_canonical(k): v for k, v in prepared.headers.items()}
 
 
 class TestBeaconInfoApiView(AcceptHeaderMixin, ProjectAPIPermissionTestBase):

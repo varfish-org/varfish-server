@@ -239,7 +239,6 @@ THIRD_PARTY_APPS = [
     "dal",
     "dal_select2",
     "cryptographic_fields",
-    "rest_framework_httpsignature",
     "dj_iconify.apps.DjIconifyConfig",
     "drf_spectacular",
     "drf_spectacular_sidecar",
