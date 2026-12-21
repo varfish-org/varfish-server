@@ -25,9 +25,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tags=$(gh pr list -R "$GITHUB_REPOSITORY" --state open --limit 1000 \
-            --json number --jq 'map("pr-\(.number)") | join(",")')
-          echo "tags=$tags" >> "$GITHUB_OUTPUT"
+          tags=$(gh api --paginate \
+            "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" \
+            --jq '.[] | "pr-\(.number)"')
+          echo "tags=${tags//$'\n'/,}" >> "$GITHUB_OUTPUT"
 
       # The images are pushed as multi-arch image indexes with attestations.
       # Their platform and attestation manifests are untagged package versions
