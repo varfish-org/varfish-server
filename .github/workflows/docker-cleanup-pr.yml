@@ -9,11 +9,14 @@ jobs:
   purge-image:
     name: Delete PR images
     runs-on: ubuntu-latest
+    permissions:
+      packages: write
     steps:
-      - uses: bots-house/ghcr-delete-image-action@v1.1.0
+      # Fails for PRs closed by Dependabot (read-only token); the weekly
+      # "Cleanup Untagged Images" workflow deletes those images.
+      - uses: dataaxiom/ghcr-cleanup-action@v1
         with:
           owner: varfish-org
-          name: varfish-server
-          token: ${{ secrets.GITHUB_TOKEN }}
-          tag: pr-${{github.event.pull_request.number}}
+          package: varfish-server
+          delete-tags: pr-${{ github.event.pull_request.number }}
         continue-on-error: true

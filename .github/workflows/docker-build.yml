@@ -87,7 +87,9 @@ jobs:
             type=ref,event=branch
             type=ref,event=tag
             type=ref,event=pr
-            type=sha
+            # No sha tag for PR builds: it names a temporary merge commit and
+            # would keep the image alive after `pr-N` is deleted.
+            type=sha,enable=${{ github.event_name != 'pull_request' }}
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v7
