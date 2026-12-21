@@ -1,14 +1,15 @@
 import cattr
 from django.urls import reverse
-from projectroles.tests.test_permissions_api import ProjectAPIPermissionTestBase
 import requests_mock
+
+from varfish.tests.helpers import VarfishApiPermissionTestBase
 
 from ..models import Site
 from ..models_api import BeaconAlleleRequest
 from .factories import SiteFactory
 
 
-class TestOrganisationAjaxViews(ProjectAPIPermissionTestBase):
+class TestOrganisationAjaxViews(VarfishApiPermissionTestBase):
     @requests_mock.Mocker()
     def test_get(self, r_mock):
         _local_site = SiteFactory(role=Site.LOCAL)  # noqa: F841
@@ -57,7 +58,7 @@ class TestOrganisationAjaxViews(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users, 302, method="GET")  # redirect to login
 
 
-class TestBeaconQueryAjaxView(ProjectAPIPermissionTestBase):
+class TestBeaconQueryAjaxView(VarfishApiPermissionTestBase):
     @requests_mock.Mocker()
     def test_get(self, r_mock):
         _local_site = SiteFactory(role=Site.LOCAL)  # noqa: F841

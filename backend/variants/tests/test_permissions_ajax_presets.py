@@ -1,6 +1,6 @@
 from django.urls import reverse
-from projectroles.tests.test_permissions_api import ProjectAPIPermissionTestBase
 
+from varfish.tests.helpers import VarfishApiPermissionTestBase
 from variants.models import QuickPresets
 from variants.tests.factories import (
     ChromosomePresetsFactory,
@@ -14,7 +14,7 @@ from variants.tests.factories import (
 from variants.tests.utils import model_to_dict_for_api
 
 
-class TestFrequencyPresetsListCreateAjaxView(ProjectAPIPermissionTestBase):
+class TestFrequencyPresetsListCreateAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.frequencypresets = FrequencyPresetsFactory(presetset__project=self.project)
@@ -61,7 +61,7 @@ class TestFrequencyPresetsListCreateAjaxView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="POST", data=data)
 
 
-class TestFrequencyPresetsRetrieveUpdateDestroyAjaxView(ProjectAPIPermissionTestBase):
+class TestFrequencyPresetsRetrieveUpdateDestroyAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.frequencypresets = FrequencyPresetsFactory(presetset__project=self.project)
@@ -137,7 +137,7 @@ class TestFrequencyPresetsRetrieveUpdateDestroyAjaxView(ProjectAPIPermissionTest
         self.assert_response(url, bad_users_403, 403, method="DELETE")
 
 
-class TestFrequencyPresetsCloneFactoryDefaultsView(ProjectAPIPermissionTestBase):
+class TestFrequencyPresetsCloneFactoryDefaultsView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.presetset = PresetSetFactory(project=self.project)
@@ -164,7 +164,7 @@ class TestFrequencyPresetsCloneFactoryDefaultsView(ProjectAPIPermissionTestBase)
         self.assert_response(url, bad_users_403, 403, method="POST", data=data)
 
 
-class TestFrequencyPresetsCloneOtherView(ProjectAPIPermissionTestBase):
+class TestFrequencyPresetsCloneOtherView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.frequencypreset = FrequencyPresetsFactory(presetset__project=self.project)
@@ -192,7 +192,7 @@ class TestFrequencyPresetsCloneOtherView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="POST", data=data)
 
 
-class TestImpactPresetsListCreateAjaxView(ProjectAPIPermissionTestBase):
+class TestImpactPresetsListCreateAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.impactpresets = ImpactPresetsFactory(presetset__project=self.project)
@@ -239,7 +239,7 @@ class TestImpactPresetsListCreateAjaxView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="POST", data=data)
 
 
-class TestImpactPresetsRetrieveUpdateDestroyAjaxView(ProjectAPIPermissionTestBase):
+class TestImpactPresetsRetrieveUpdateDestroyAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.impactpresets = ImpactPresetsFactory(presetset__project=self.project)
@@ -315,7 +315,7 @@ class TestImpactPresetsRetrieveUpdateDestroyAjaxView(ProjectAPIPermissionTestBas
         self.assert_response(url, bad_users_403, 403, method="DELETE")
 
 
-class TestImpactPresetsCloneFactoryDefaultsView(ProjectAPIPermissionTestBase):
+class TestImpactPresetsCloneFactoryDefaultsView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.presetset = PresetSetFactory(project=self.project)
@@ -342,7 +342,7 @@ class TestImpactPresetsCloneFactoryDefaultsView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="POST", data=data)
 
 
-class TestImpactPresetsCloneOtherView(ProjectAPIPermissionTestBase):
+class TestImpactPresetsCloneOtherView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.impactpreset = ImpactPresetsFactory(presetset__project=self.project)
@@ -370,7 +370,7 @@ class TestImpactPresetsCloneOtherView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="POST", data=data)
 
 
-class TestQualityPresetsListCreateAjaxView(ProjectAPIPermissionTestBase):
+class TestQualityPresetsListCreateAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.qualitypresets = QualityPresetsFactory(presetset__project=self.project)
@@ -417,7 +417,7 @@ class TestQualityPresetsListCreateAjaxView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="POST", data=data)
 
 
-class TestQualityPresetsRetrieveUpdateDestroyAjaxView(ProjectAPIPermissionTestBase):
+class TestQualityPresetsRetrieveUpdateDestroyAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.qualitypresets = QualityPresetsFactory(presetset__project=self.project)
@@ -493,7 +493,7 @@ class TestQualityPresetsRetrieveUpdateDestroyAjaxView(ProjectAPIPermissionTestBa
         self.assert_response(url, bad_users_403, 403, method="DELETE")
 
 
-class TestQualityPresetsCloneFactoryDefaultsView(ProjectAPIPermissionTestBase):
+class TestQualityPresetsCloneFactoryDefaultsView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.presetset = PresetSetFactory(project=self.project)
@@ -518,7 +518,7 @@ class TestQualityPresetsCloneFactoryDefaultsView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="POST", data=data)
 
 
-class TestQualityPresetsCloneOtherView(ProjectAPIPermissionTestBase):
+class TestQualityPresetsCloneOtherView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.qualitypreset = QualityPresetsFactory(presetset__project=self.project)
@@ -546,7 +546,7 @@ class TestQualityPresetsCloneOtherView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="POST", data=data)
 
 
-class TestChromosomePresetsListCreateAjaxView(ProjectAPIPermissionTestBase):
+class TestChromosomePresetsListCreateAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.chromosomepresets = ChromosomePresetsFactory(presetset__project=self.project)
@@ -593,7 +593,7 @@ class TestChromosomePresetsListCreateAjaxView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="POST", data=data)
 
 
-class TestChromosomePresetsRetrieveUpdateDestroyAjaxView(ProjectAPIPermissionTestBase):
+class TestChromosomePresetsRetrieveUpdateDestroyAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.chromosomepresets = ChromosomePresetsFactory(presetset__project=self.project)
@@ -669,7 +669,7 @@ class TestChromosomePresetsRetrieveUpdateDestroyAjaxView(ProjectAPIPermissionTes
         self.assert_response(url, bad_users_403, 403, method="DELETE")
 
 
-class TestChromosomePresetsCloneFactoryDefaultsView(ProjectAPIPermissionTestBase):
+class TestChromosomePresetsCloneFactoryDefaultsView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.presetset = PresetSetFactory(project=self.project)
@@ -696,7 +696,7 @@ class TestChromosomePresetsCloneFactoryDefaultsView(ProjectAPIPermissionTestBase
         self.assert_response(url, bad_users_403, 403, method="POST", data=data)
 
 
-class TestChromosomePresetsCloneOtherView(ProjectAPIPermissionTestBase):
+class TestChromosomePresetsCloneOtherView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.chromosomepreset = ChromosomePresetsFactory(presetset__project=self.project)
@@ -724,7 +724,7 @@ class TestChromosomePresetsCloneOtherView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="POST", data=data)
 
 
-class TestFlagsEtcPresetsListCreateAjaxView(ProjectAPIPermissionTestBase):
+class TestFlagsEtcPresetsListCreateAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.flagsetcpresets = FlagsEtcPresetsFactory(presetset__project=self.project)
@@ -771,7 +771,7 @@ class TestFlagsEtcPresetsListCreateAjaxView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="POST", data=data)
 
 
-class TestFlagsEtcPresetsRetrieveUpdateDestroyAjaxView(ProjectAPIPermissionTestBase):
+class TestFlagsEtcPresetsRetrieveUpdateDestroyAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.flagsetcpresets = FlagsEtcPresetsFactory(presetset__project=self.project)
@@ -847,7 +847,7 @@ class TestFlagsEtcPresetsRetrieveUpdateDestroyAjaxView(ProjectAPIPermissionTestB
         self.assert_response(url, bad_users_403, 403, method="DELETE")
 
 
-class TestFlagsEtcPresetsCloneFactoryDefaultsView(ProjectAPIPermissionTestBase):
+class TestFlagsEtcPresetsCloneFactoryDefaultsView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.presetset = PresetSetFactory(project=self.project)
@@ -874,7 +874,7 @@ class TestFlagsEtcPresetsCloneFactoryDefaultsView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="POST", data=data)
 
 
-class TestFlagsEtcPresetsCloneOtherView(ProjectAPIPermissionTestBase):
+class TestFlagsEtcPresetsCloneOtherView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.flagsetcpreset = FlagsEtcPresetsFactory(presetset__project=self.project)
@@ -902,7 +902,7 @@ class TestFlagsEtcPresetsCloneOtherView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="POST", data=data)
 
 
-class TestQuickPresetsListCreateAjaxView(ProjectAPIPermissionTestBase):
+class TestQuickPresetsListCreateAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.quickpresets = QuickPresetsFactory(presetset__project=self.project)
@@ -958,7 +958,7 @@ class TestQuickPresetsListCreateAjaxView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="POST", data=data)
 
 
-class TestQuickPresetsRetrieveUpdateDestroyAjaxView(ProjectAPIPermissionTestBase):
+class TestQuickPresetsRetrieveUpdateDestroyAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.quickpresets = QuickPresetsFactory(presetset__project=self.project)
@@ -1034,7 +1034,7 @@ class TestQuickPresetsRetrieveUpdateDestroyAjaxView(ProjectAPIPermissionTestBase
         self.assert_response(url, bad_users_403, 403, method="DELETE")
 
 
-class TestQuickPresetsCloneOtherView(ProjectAPIPermissionTestBase):
+class TestQuickPresetsCloneOtherView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.quickpresets = QuickPresetsFactory(presetset__project=self.project)
@@ -1068,7 +1068,7 @@ class TestQuickPresetsCloneOtherView(ProjectAPIPermissionTestBase):
         return QuickPresets.objects.get(sodar_uuid=self.kwargs["sodar_uuid"]).presetset.project
 
 
-class TestPresetSetListCreateAjaxView(ProjectAPIPermissionTestBase):
+class TestPresetSetListCreateAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.presetset = PresetSetFactory(project=self.project)
@@ -1114,7 +1114,7 @@ class TestPresetSetListCreateAjaxView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="POST", data=data)
 
 
-class TestPresetSetListAllAjaxView(ProjectAPIPermissionTestBase):
+class TestPresetSetListAllAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.presetset = PresetSetFactory(project=self.project)
@@ -1138,7 +1138,7 @@ class TestPresetSetListAllAjaxView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_302, 302, method="GET")
 
 
-class TestPresetSetRetrieveUpdateDestroyAjaxView(ProjectAPIPermissionTestBase):
+class TestPresetSetRetrieveUpdateDestroyAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.presetset = PresetSetFactory(project=self.project)
@@ -1214,7 +1214,7 @@ class TestPresetSetRetrieveUpdateDestroyAjaxView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="DELETE")
 
 
-class TestPresetSetCloneFactoryDefaultsView(ProjectAPIPermissionTestBase):
+class TestPresetSetCloneFactoryDefaultsView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.presetset = PresetSetFactory(project=self.project)
@@ -1241,7 +1241,7 @@ class TestPresetSetCloneFactoryDefaultsView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="POST", data=data)
 
 
-class TestPresetSetCloneOtherView(ProjectAPIPermissionTestBase):
+class TestPresetSetCloneOtherView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.presetset = PresetSetFactory(project=self.project)

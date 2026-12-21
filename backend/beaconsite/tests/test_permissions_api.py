@@ -5,10 +5,10 @@ from Crypto.PublicKey import RSA
 import cattr
 from django.shortcuts import reverse
 from django.utils import timezone
-from projectroles.tests.test_permissions_api import ProjectAPIPermissionTestBase
 import requests
 from requests_http_signature import HTTPSignatureAuth
 
+from varfish.tests.helpers import VarfishApiPermissionTestBase
 from variants.tests.factories import SmallVariantFactory
 
 from ..models import Site
@@ -44,7 +44,7 @@ class AcceptHeaderMixin:
         return {_header_canonical(k): v for k, v in prepared.headers.items()}
 
 
-class TestBeaconInfoApiView(AcceptHeaderMixin, ProjectAPIPermissionTestBase):
+class TestBeaconInfoApiView(AcceptHeaderMixin, VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.consortium = ConsortiumWithLocalAndRemoteSiteFactory()
@@ -112,7 +112,7 @@ class TestBeaconInfoApiView(AcceptHeaderMixin, ProjectAPIPermissionTestBase):
         self.get_date = old_get_date
 
 
-class TestBeaconQueryApiView(AcceptHeaderMixin, ProjectAPIPermissionTestBase):
+class TestBeaconQueryApiView(AcceptHeaderMixin, VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.consortium = ConsortiumWithLocalAndRemoteSiteFactory()

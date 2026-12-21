@@ -1,13 +1,13 @@
 import json
 
 from django.urls import reverse
-from projectroles.tests.test_permissions_api import ProjectAPIPermissionTestBase
 
+from varfish.tests.helpers import VarfishApiPermissionTestBase
 from variants.models import Case, CaseComments, CasePhenotypeTerms
 from variants.tests.factories import CaseCommentsFactory, CaseFactory, CasePhenotypeTermsFactory
 
 
-class TestCaseAjaxView(ProjectAPIPermissionTestBase):
+class TestCaseAjaxView(VarfishApiPermissionTestBase):
     """Permission tests for the API views dealing with ``Case``."""
 
     def setUp(self):
@@ -94,7 +94,7 @@ class TestCaseAjaxView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="DELETE", cleanup_method=cleanup)
 
 
-class TestCasePhenotypeTermsCreateListAjaxView(ProjectAPIPermissionTestBase):
+class TestCasePhenotypeTermsCreateListAjaxView(VarfishApiPermissionTestBase):
     """Permission tests for the create/list API views dealing with ``CasePhenotypeTerms``."""
 
     def setUp(self):
@@ -149,7 +149,7 @@ class TestCasePhenotypeTermsCreateListAjaxView(ProjectAPIPermissionTestBase):
         )
 
 
-class TestAnnotationReleaseInfoListAjaxView(ProjectAPIPermissionTestBase):
+class TestAnnotationReleaseInfoListAjaxView(VarfishApiPermissionTestBase):
     """Permission tests for the list AJAX views dealing with ``AnnotationReleaseInfo``."""
 
     def setUp(self):
@@ -175,7 +175,7 @@ class TestAnnotationReleaseInfoListAjaxView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="GET")
 
 
-class TestSvAnnotationReleaseInfoListAjaxView(ProjectAPIPermissionTestBase):
+class TestSvAnnotationReleaseInfoListAjaxView(VarfishApiPermissionTestBase):
     """Permission tests for the list AJAX views dealing with ``SvAnnotationReleaseInfo``."""
 
     def setUp(self):
@@ -201,7 +201,7 @@ class TestSvAnnotationReleaseInfoListAjaxView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="GET")
 
 
-class TestCasePhenotypeTermsRetrieveUpdateDestroyAjaxView(ProjectAPIPermissionTestBase):
+class TestCasePhenotypeTermsRetrieveUpdateDestroyAjaxView(VarfishApiPermissionTestBase):
     """Permission tests for the retrieve/update/destroy AJAX views dealing with ``CasePhenotypeTerms``."""
 
     def setUp(self):
@@ -285,7 +285,7 @@ class TestCasePhenotypeTermsRetrieveUpdateDestroyAjaxView(ProjectAPIPermissionTe
         self.assert_response(url, bad_users_403, 403, method="DELETE", cleanup_method=cleanup)
 
 
-class TestCaseCommentCreateListAjaxView(ProjectAPIPermissionTestBase):
+class TestCaseCommentCreateListAjaxView(VarfishApiPermissionTestBase):
     """Permission tests for the create/list API views dealing with ``CaseComment``."""
 
     def setUp(self):
@@ -333,7 +333,7 @@ class TestCaseCommentCreateListAjaxView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="POST", data=data)
 
 
-class TestCaseCommentRetrieveUpdateDestroyAjaxView(ProjectAPIPermissionTestBase):
+class TestCaseCommentRetrieveUpdateDestroyAjaxView(VarfishApiPermissionTestBase):
     """Permission tests for the retrieve/update/destroy AJAX views dealing with ``CaseComment``."""
 
     def setUp(self):
@@ -413,7 +413,7 @@ class TestCaseCommentRetrieveUpdateDestroyAjaxView(ProjectAPIPermissionTestBase)
         self.assert_response(url, bad_users_403, 403, method="DELETE", cleanup_method=cleanup)
 
 
-class TestCaseGeneAnnotationListAjaxView(ProjectAPIPermissionTestBase):
+class TestCaseGeneAnnotationListAjaxView(VarfishApiPermissionTestBase):
     """Permission tests for the API views dealing with ``CaseGeneAnnotation``."""
 
     def setUp(self):
@@ -439,7 +439,7 @@ class TestCaseGeneAnnotationListAjaxView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="GET")
 
 
-class TestProjectUserPermissionsAjaxView(ProjectAPIPermissionTestBase):
+class TestProjectUserPermissionsAjaxView(VarfishApiPermissionTestBase):
     """Permission tests for the API views returning permissions."""
 
     def setUp(self):
@@ -462,7 +462,7 @@ class TestProjectUserPermissionsAjaxView(ProjectAPIPermissionTestBase):
         self.assert_response(url, good_users, 200, method="GET")
 
 
-class TestCaseAlignmentStatsListAjaxView(ProjectAPIPermissionTestBase):
+class TestCaseAlignmentStatsListAjaxView(VarfishApiPermissionTestBase):
     """Permission tests for the API views dealing with ``CaseAlignmentStats``."""
 
     def setUp(self):
@@ -488,7 +488,7 @@ class TestCaseAlignmentStatsListAjaxView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="GET")
 
 
-class TestSampleVariantStatisticsListAjaxView(ProjectAPIPermissionTestBase):
+class TestSampleVariantStatisticsListAjaxView(VarfishApiPermissionTestBase):
     """Permission tests for the API views dealing with ``SampleVariantStatistics``."""
 
     def setUp(self):
@@ -514,7 +514,7 @@ class TestSampleVariantStatisticsListAjaxView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="GET")
 
 
-class TestPedigreeRelatednessListAjaxView(ProjectAPIPermissionTestBase):
+class TestPedigreeRelatednessListAjaxView(VarfishApiPermissionTestBase):
     """Permission tests for the API views dealing with ``PedigreeRelatedness``."""
 
     def setUp(self):

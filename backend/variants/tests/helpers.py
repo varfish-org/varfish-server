@@ -1,14 +1,13 @@
 """Common helper code for tests"""
 
-from django.conf import settings
 from django.test import RequestFactory
 from projectroles.tests.test_permissions import ProjectPermissionTestBase
-from projectroles.tests.test_permissions_api import ProjectAPIPermissionTestBase
 from test_plus.test import TestCase
 
 from beaconsite.models import Site
 from beaconsite.tests.factories import ConsortiumFactory, SiteFactory
 from cohorts.models import Cohort
+from varfish.tests.helpers import VarfishApiPermissionTestBase
 from variants.helpers import get_engine
 
 from ..models import Case, CaseAwareProject
@@ -31,11 +30,8 @@ class ViewTestBaseMixin:
         self.request_factory = RequestFactory()
 
 
-class ApiViewTestBase(ViewTestBaseMixin, ProjectAPIPermissionTestBase):
+class ApiViewTestBase(ViewTestBaseMixin, VarfishApiPermissionTestBase):
     """Base class for API view testing (and file export)"""
-
-    media_type = settings.SODAR_API_MEDIA_TYPE
-    api_version = settings.SODAR_API_DEFAULT_VERSION
 
     def setUp(self):
         super().setUp()

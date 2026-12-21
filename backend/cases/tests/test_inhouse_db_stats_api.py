@@ -2,12 +2,12 @@
 
 from django.urls import reverse
 from projectroles.app_settings import AppSettingAPI
-from projectroles.tests.test_permissions_api import ProjectAPIPermissionTestBase
 
+from varfish.tests.helpers import VarfishApiPermissionTestBase
 from variants.tests.factories import CaseFactory
 
 
-class TestInhouseDbStatsApiView(ProjectAPIPermissionTestBase):
+class TestInhouseDbStatsApiView(VarfishApiPermissionTestBase):
     """Tests for InhouseDbStatsApiView."""
 
     def setUp(self):

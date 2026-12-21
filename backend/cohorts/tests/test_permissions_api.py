@@ -1,12 +1,12 @@
 from django.urls import reverse
-from projectroles.tests.test_permissions_api import ProjectAPIPermissionTestBase
 
 from cohorts.models import CohortCase
 from cohorts.tests.factories import CohortCaseFactory, CohortFactory
+from varfish.tests.helpers import VarfishApiPermissionTestBase
 from variants.tests.factories import CaseFactory
 
 
-class TestCohortApiView(ProjectAPIPermissionTestBase):
+class TestCohortApiView(VarfishApiPermissionTestBase):
     """Permission tests for the API views dealing with ``Case``."""
 
     def setUp(self):
@@ -105,7 +105,7 @@ class TestCohortApiView(ProjectAPIPermissionTestBase):
         self.assert_response_api(url, bad_users_403, 403, method="DELETE")
 
 
-class TestAccessibleProjectsCasesApiView(ProjectAPIPermissionTestBase):
+class TestAccessibleProjectsCasesApiView(VarfishApiPermissionTestBase):
     """Permission tests for the API views listing accessible projects included cases."""
 
     def setUp(self):
@@ -134,7 +134,7 @@ class TestAccessibleProjectsCasesApiView(ProjectAPIPermissionTestBase):
         self.assert_response_api(url, bad_users_403, 403, method="GET")
 
 
-class TestCohortCaseApiView(ProjectAPIPermissionTestBase):
+class TestCohortCaseApiView(VarfishApiPermissionTestBase):
     """Permission tests for the API views dealing with ``CohortCase``."""
 
     def setUp(self):

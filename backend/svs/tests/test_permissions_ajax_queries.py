@@ -1,14 +1,14 @@
 """Permission tests for the views in ``svs.views.ajax.queries``."""
 
 from django.urls import reverse
-from projectroles.tests.test_permissions_api import ProjectAPIPermissionTestBase
 
 from svs.models import SvQuery
 from svs.tests.factories import SvQueryFactory, SvQueryResultRowFactory, SvQueryResultSetFactory
+from varfish.tests.helpers import VarfishApiPermissionTestBase
 from variants.tests.factories import CaseFactory
 
 
-class TestSvQueryListCreateAjaxView(ProjectAPIPermissionTestBase):
+class TestSvQueryListCreateAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.case = CaseFactory(project=self.project)
@@ -45,7 +45,7 @@ class TestSvQueryListCreateAjaxView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="POST", data=data)
 
 
-class TestSvQueryRetrieveUpdateDestroyAjaxView(ProjectAPIPermissionTestBase):
+class TestSvQueryRetrieveUpdateDestroyAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.case = CaseFactory(project=self.project)
@@ -108,7 +108,7 @@ class TestSvQueryRetrieveUpdateDestroyAjaxView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="DELETE", cleanup_method=cleanup)
 
 
-class TestSvQueryResultSetListAjaxView(ProjectAPIPermissionTestBase):
+class TestSvQueryResultSetListAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.case = CaseFactory(project=self.project)
@@ -131,7 +131,7 @@ class TestSvQueryResultSetListAjaxView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="GET")
 
 
-class TestSvQueryResultSetRetrieveAjaxView(ProjectAPIPermissionTestBase):
+class TestSvQueryResultSetRetrieveAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.case = CaseFactory(project=self.project)
@@ -157,7 +157,7 @@ class TestSvQueryResultSetRetrieveAjaxView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="GET")
 
 
-class TestSvQueryResultRowListAjaxView(ProjectAPIPermissionTestBase):
+class TestSvQueryResultRowListAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.case = CaseFactory(project=self.project)
@@ -183,7 +183,7 @@ class TestSvQueryResultRowListAjaxView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="GET")
 
 
-class TestSvQueryResultRowRetrieveView(ProjectAPIPermissionTestBase):
+class TestSvQueryResultRowRetrieveView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.case = CaseFactory(project=self.project)
