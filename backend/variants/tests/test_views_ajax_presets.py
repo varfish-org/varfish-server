@@ -1,7 +1,6 @@
-from django.conf import settings
 from django.urls import reverse
-from projectroles.tests.test_permissions_api import ProjectAPIPermissionTestBase
 
+from varfish.tests.helpers import VarfishApiPermissionTestBase
 from variants.models import (
     ChromosomePresets,
     FlagsEtcPresets,
@@ -23,10 +22,7 @@ from variants.tests.factories import (
 from variants.tests.utils import model_to_dict_for_api
 
 
-class ApiViewTestBase(ProjectAPIPermissionTestBase):
-    media_type = settings.SODAR_API_MEDIA_TYPE
-    api_version = settings.SODAR_API_DEFAULT_VERSION
-
+class ApiViewTestBase(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
 

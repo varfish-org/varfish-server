@@ -1,12 +1,12 @@
 """Permission tests for the views in ``svs.views.ajax.presets``."""
 
 from django.urls import reverse
-from projectroles.tests.test_permissions_api import ProjectAPIPermissionTestBase
 
+from varfish.tests.helpers import VarfishApiPermissionTestBase
 from variants.tests.factories import CaseFactory
 
 
-class TestSvQuerySettingsShortcutAjaxView(ProjectAPIPermissionTestBase):
+class TestSvQuerySettingsShortcutAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.case = CaseFactory(project=self.project)
@@ -27,7 +27,7 @@ class TestSvQuerySettingsShortcutAjaxView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="GET")
 
 
-class TestSvFrequencyPresetsAjaxView(ProjectAPIPermissionTestBase):
+class TestSvFrequencyPresetsAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.case = CaseFactory(project=self.project)

@@ -1,10 +1,10 @@
 from django.urls import reverse
-from projectroles.tests.test_permissions_api import ProjectAPIPermissionTestBase
 
 from cases_qc.tests.factories import CaseQcFactory
+from varfish.tests.helpers import VarfishApiPermissionTestBase
 
 
-class TestCaseQcRetrieveApiView(ProjectAPIPermissionTestBase):
+class TestCaseQcRetrieveApiView(VarfishApiPermissionTestBase):
     """Permission tests for the API views dealing with ``CaseQc``."""
 
     def setUp(self):
@@ -32,7 +32,7 @@ class TestCaseQcRetrieveApiView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="GET")
 
 
-class TestVarfishStatsRetrieveApiView(ProjectAPIPermissionTestBase):
+class TestVarfishStatsRetrieveApiView(VarfishApiPermissionTestBase):
     """Permission tests for the API views dealing with ``VarfishStats``."""
 
     def setUp(self):

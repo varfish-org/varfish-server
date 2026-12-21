@@ -1,6 +1,5 @@
 import sys
 
-from projectroles.views_api import SODARAPIBaseMixin
 from rest_framework.generics import ListCreateAPIView, RetrieveUpdateDestroyAPIView
 
 from seqmeta.models import EnrichmentKit, TargetBedFile
@@ -8,7 +7,7 @@ from seqmeta.serializers import EnrichmentKitSerializer, TargetBedFileSerializer
 from varfish.api_utils import VarfishApiRenderer, VarfishApiVersioning
 
 
-class EnrichmentKitListCreateApiView(SODARAPIBaseMixin, ListCreateAPIView):
+class EnrichmentKitListCreateApiView(ListCreateAPIView):
     """DRF list-create API view the ``EnrichmentKit`` model."""
 
     serializer_class = EnrichmentKitSerializer
@@ -23,7 +22,7 @@ class EnrichmentKitListCreateApiView(SODARAPIBaseMixin, ListCreateAPIView):
             return "seqmeta.view_data"
 
 
-class EnrichmentKitRetrieveUpdateDestroyApiView(SODARAPIBaseMixin, RetrieveUpdateDestroyAPIView):
+class EnrichmentKitRetrieveUpdateDestroyApiView(RetrieveUpdateDestroyAPIView):
     """DRF retrieve-update-destroy API view for the ``EnrichmentKit`` model."""
 
     lookup_field = "sodar_uuid"
@@ -43,7 +42,7 @@ class EnrichmentKitRetrieveUpdateDestroyApiView(SODARAPIBaseMixin, RetrieveUpdat
             return "seqmeta.update_data"
 
 
-class TargetBedFileListCreateApiView(SODARAPIBaseMixin, ListCreateAPIView):
+class TargetBedFileListCreateApiView(ListCreateAPIView):
     """DRF list-create API view the ``TargetBedFile`` model."""
 
     serializer_class = TargetBedFileSerializer
@@ -70,7 +69,7 @@ class TargetBedFileListCreateApiView(SODARAPIBaseMixin, ListCreateAPIView):
             return "seqmeta.view_data"
 
 
-class TargetBedFileRetrieveUpdateDestroyApiView(SODARAPIBaseMixin, RetrieveUpdateDestroyAPIView):
+class TargetBedFileRetrieveUpdateDestroyApiView(RetrieveUpdateDestroyAPIView):
     """DRF retrieve-update-destroy API view for the ``TargetBedFile`` model."""
 
     lookup_field = "sodar_uuid"

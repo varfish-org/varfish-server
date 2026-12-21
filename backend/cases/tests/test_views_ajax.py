@@ -5,7 +5,6 @@ import re
 from django.conf import settings
 from django.urls import reverse
 import jsonmatch
-from projectroles.tests.test_permissions_api import ProjectAPIPermissionTestBase
 
 from cases.tests.factories import (
     BAM_STATS_SAMPLE,
@@ -18,6 +17,7 @@ from svs.tests.factories import (
     StructuralVariantSetFactory,
     SvQueryResultSetFactory,
 )
+from varfish.tests.helpers import VarfishApiPermissionTestBase
 from variants.models import Case, CaseComments, CasePhenotypeTerms, SmallVariant
 from variants.tests.factories import (
     CaseCommentsFactory,
@@ -38,7 +38,7 @@ RE_DATETIME = re.compile(r"^\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
 TIMEF = settings.REST_FRAMEWORK["DATETIME_FORMAT"]
 
 
-class TestCaseListAjaxView(ProjectAPIPermissionTestBase):
+class TestCaseListAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.presetset = PresetSetFactory(project=self.project)
@@ -147,7 +147,7 @@ class TestCaseListAjaxView(ProjectAPIPermissionTestBase):
         self.assertEqual(response.status_code, 200)
 
 
-class TestCaseRetrieveUpdateDestroyAjaxView(ProjectAPIPermissionTestBase):
+class TestCaseRetrieveUpdateDestroyAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.case = CaseFactory(project=self.project)
@@ -225,7 +225,7 @@ class TestCaseRetrieveUpdateDestroyAjaxView(ProjectAPIPermissionTestBase):
         self._test_destroy_case_base(self.user_no_roles, allowed=False)
 
 
-class TestCasePhenotypeTermsListCreateAjaxView(ProjectAPIPermissionTestBase):
+class TestCasePhenotypeTermsListCreateAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.case = CaseFactory(project=self.project)
@@ -290,7 +290,7 @@ class TestCasePhenotypeTermsListCreateAjaxView(ProjectAPIPermissionTestBase):
         self.assertEqual(CasePhenotypeTerms.objects.count(), 1)
 
 
-class TestCasePhenotypeTermsRetrieveUpdateDestroyAjaxView(ProjectAPIPermissionTestBase):
+class TestCasePhenotypeTermsRetrieveUpdateDestroyAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.case = CaseFactory(project=self.project)
@@ -360,7 +360,7 @@ class TestCasePhenotypeTermsRetrieveUpdateDestroyAjaxView(ProjectAPIPermissionTe
         self.assertEqual(CasePhenotypeTerms.objects.count(), 0)
 
 
-class TestCaseCommentListCreateAjaxView(ProjectAPIPermissionTestBase):
+class TestCaseCommentListCreateAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.casecomment = CaseCommentsFactory(case__project=self.project)
@@ -414,7 +414,7 @@ class TestCaseCommentListCreateAjaxView(ProjectAPIPermissionTestBase):
         self.assertEqual(CaseComments.objects.count(), 2)
 
 
-class TestCaseCommentRetrieveUpdateDestroyAjaxView(ProjectAPIPermissionTestBase):
+class TestCaseCommentRetrieveUpdateDestroyAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.casecomment = CaseCommentsFactory(
@@ -485,7 +485,7 @@ class TestCaseCommentRetrieveUpdateDestroyAjaxView(ProjectAPIPermissionTestBase)
         self.assertEqual(CaseComments.objects.count(), 0)
 
 
-class TestCaseGeneAnnotationListAjaxView(ProjectAPIPermissionTestBase):
+class TestCaseGeneAnnotationListAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.case_gene_annotation = CaseGeneAnnotationEntryFactory(case__project=self.project)
@@ -513,7 +513,7 @@ class TestCaseGeneAnnotationListAjaxView(ProjectAPIPermissionTestBase):
         expected0.assert_matches(res_json[0])
 
 
-class TestProjectUserPermissionsAjaxView(ProjectAPIPermissionTestBase):
+class TestProjectUserPermissionsAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
 
@@ -596,7 +596,7 @@ class TestProjectUserPermissionsAjaxView(ProjectAPIPermissionTestBase):
             self.assertEqual(response.data, expected_perms, f"user={user}")
 
 
-class TestCaseAlignmentStatsListApiView(ProjectAPIPermissionTestBase):
+class TestCaseAlignmentStatsListApiView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.casealignmentstats = CaseAlignmentStatsFactory(case__project=self.project)
@@ -624,7 +624,7 @@ class TestCaseAlignmentStatsListApiView(ProjectAPIPermissionTestBase):
         )
 
 
-class TestSampleVariantStatisticsListApiView(ProjectAPIPermissionTestBase):
+class TestSampleVariantStatisticsListApiView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.case, variant_set, _ = CaseWithVariantSetFactory.get("small", project=self.project)
@@ -664,7 +664,7 @@ class TestSampleVariantStatisticsListApiView(ProjectAPIPermissionTestBase):
         )
 
 
-class TestPedigreeRelatednessListApiView(ProjectAPIPermissionTestBase):
+class TestPedigreeRelatednessListApiView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.pedigreerelatedness = PedigreeRelatednessFactory(

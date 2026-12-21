@@ -1,13 +1,13 @@
 import json
 
 from django.urls import reverse
-from projectroles.tests.test_permissions_api import ProjectAPIPermissionTestBase
 
+from varfish.tests.helpers import VarfishApiPermissionTestBase
 from variants.models import Case, CaseComments, CasePhenotypeTerms
 from variants.tests.factories import CaseCommentsFactory, CaseFactory, CasePhenotypeTermsFactory
 
 
-class TestCaseApiView(ProjectAPIPermissionTestBase):
+class TestCaseApiView(VarfishApiPermissionTestBase):
     """Permission tests for the API views dealing with ``Case``."""
 
     def setUp(self):
@@ -102,7 +102,7 @@ class TestCaseApiView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="DELETE", cleanup_method=cleanup)
 
 
-class TestCasePhenotypeTermsCreateListAjaxView(ProjectAPIPermissionTestBase):
+class TestCasePhenotypeTermsCreateListAjaxView(VarfishApiPermissionTestBase):
     """Permission tests for the create/list API views dealing with ``CasePhenotypeTerms``."""
 
     def setUp(self):
@@ -153,7 +153,7 @@ class TestCasePhenotypeTermsCreateListAjaxView(ProjectAPIPermissionTestBase):
         )
 
 
-class TestCasePhenotypeTermsRetrieveUpdateDestroyApiView(ProjectAPIPermissionTestBase):
+class TestCasePhenotypeTermsRetrieveUpdateDestroyApiView(VarfishApiPermissionTestBase):
     """Permission tests for the retrieve/update/destroy AJAX views dealing with ``CasePhenotypeTerms``."""
 
     def setUp(self):
@@ -235,7 +235,7 @@ class TestCasePhenotypeTermsRetrieveUpdateDestroyApiView(ProjectAPIPermissionTes
         self.assert_response(url, bad_users_403, 403, method="DELETE", cleanup_method=cleanup)
 
 
-class TestAnnotationReleaseInfoListApiView(ProjectAPIPermissionTestBase):
+class TestAnnotationReleaseInfoListApiView(VarfishApiPermissionTestBase):
     """Permission tests for the list API views dealing with ``AnnotationReleaseInfo``."""
 
     def setUp(self):
@@ -261,7 +261,7 @@ class TestAnnotationReleaseInfoListApiView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="GET")
 
 
-class TestSvAnnotationReleaseInfoListApiView(ProjectAPIPermissionTestBase):
+class TestSvAnnotationReleaseInfoListApiView(VarfishApiPermissionTestBase):
     """Permission tests for the list API views dealing with ``SvAnnotationReleaseInfo``."""
 
     def setUp(self):
@@ -287,7 +287,7 @@ class TestSvAnnotationReleaseInfoListApiView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="GET")
 
 
-class TestCaseCommentCreateListApiView(ProjectAPIPermissionTestBase):
+class TestCaseCommentCreateListApiView(VarfishApiPermissionTestBase):
     """Permission tests for the create/list API views dealing with ``CaseComment``."""
 
     def setUp(self):
@@ -337,7 +337,7 @@ class TestCaseCommentCreateListApiView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="POST", data=data)
 
 
-class TestCaseCommentRetrieveUpdateDestroyApiView(ProjectAPIPermissionTestBase):
+class TestCaseCommentRetrieveUpdateDestroyApiView(VarfishApiPermissionTestBase):
     """Permission tests for the retrieve/update/destroy API views dealing with ``CaseComment``."""
 
     def setUp(self):
@@ -419,7 +419,7 @@ class TestCaseCommentRetrieveUpdateDestroyApiView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="DELETE", cleanup_method=cleanup)
 
 
-class TestCaseGeneAnnotationListApiView(ProjectAPIPermissionTestBase):
+class TestCaseGeneAnnotationListApiView(VarfishApiPermissionTestBase):
     """Permission tests for the API views dealing with ``CaseGeneAnnotation``."""
 
     def setUp(self):
@@ -445,7 +445,7 @@ class TestCaseGeneAnnotationListApiView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="GET")
 
 
-class TestCaseAlignmentStatsListApiView(ProjectAPIPermissionTestBase):
+class TestCaseAlignmentStatsListApiView(VarfishApiPermissionTestBase):
     """Permission tests for the API views dealing with ``CaseAlignmentStats``."""
 
     def setUp(self):
@@ -471,7 +471,7 @@ class TestCaseAlignmentStatsListApiView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="GET")
 
 
-class TestSampleVariantStatisticsListApiView(ProjectAPIPermissionTestBase):
+class TestSampleVariantStatisticsListApiView(VarfishApiPermissionTestBase):
     """Permission tests for the API views dealing with ``SampleVariantStatistics``."""
 
     def setUp(self):
@@ -497,7 +497,7 @@ class TestSampleVariantStatisticsListApiView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="GET")
 
 
-class TestPedigreeRelatednessListApiView(ProjectAPIPermissionTestBase):
+class TestPedigreeRelatednessListApiView(VarfishApiPermissionTestBase):
     """Permission tests for the API views dealing with ``PedigreeRelatedness``."""
 
     def setUp(self):

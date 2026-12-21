@@ -3,8 +3,8 @@
 import json
 
 from django.urls import reverse
-from projectroles.tests.test_permissions_api import ProjectAPIPermissionTestBase
 
+from varfish.tests.helpers import VarfishApiPermissionTestBase
 from variants.models import SmallVariantQuery
 from variants.tests.factories import (
     CaseFactory,
@@ -17,7 +17,7 @@ from variants.tests.factories import (
 #  expected: 401, got: 403
 
 
-class TestSmallVariantQueryListCreateAjaxView(ProjectAPIPermissionTestBase):
+class TestSmallVariantQueryListCreateAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.case = CaseFactory(project=self.project)
@@ -59,7 +59,7 @@ class TestSmallVariantQueryListCreateAjaxView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="POST", data=data)
 
 
-class TestSmallVariantQueryRetrieveUpdateDestroyAjaxView(ProjectAPIPermissionTestBase):
+class TestSmallVariantQueryRetrieveUpdateDestroyAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.case = CaseFactory(project=self.project)
@@ -124,7 +124,7 @@ class TestSmallVariantQueryRetrieveUpdateDestroyAjaxView(ProjectAPIPermissionTes
         self.assert_response(url, bad_users_403, 403, method="DELETE", cleanup_method=cleanup)
 
 
-class TestSmallVariantQueryResultSetListAjaxView(ProjectAPIPermissionTestBase):
+class TestSmallVariantQueryResultSetListAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.case = CaseFactory(project=self.project)
@@ -152,7 +152,7 @@ class TestSmallVariantQueryResultSetListAjaxView(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="GET")
 
 
-class TestSmallVariantQueryResultSetRetrieveAjaxView(ProjectAPIPermissionTestBase):
+class TestSmallVariantQueryResultSetRetrieveAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.case = CaseFactory(project=self.project)
@@ -180,7 +180,7 @@ class TestSmallVariantQueryResultSetRetrieveAjaxView(ProjectAPIPermissionTestBas
         self.assert_response(url, bad_users_403, 403, method="GET")
 
 
-class TestSmallVariantQueryResultRowListAjaxView(ProjectAPIPermissionTestBase):
+class TestSmallVariantQueryResultRowListAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.case = CaseFactory(project=self.project)

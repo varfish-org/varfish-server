@@ -1,5 +1,4 @@
 from django.urls import reverse
-from projectroles.tests.test_permissions_api import ProjectAPIPermissionTestBase
 
 from cases_analysis.tests.factories import CaseAnalysisFactory, CaseAnalysisSessionFactory
 from seqvars.factory_defaults import create_seqvarspresetsset_short_read_exome_legacy
@@ -56,10 +55,11 @@ from seqvars.tests.factories import (
     SeqvarsResultRowFactory,
     SeqvarsResultSetFactory,
 )
+from varfish.tests.helpers import VarfishApiPermissionTestBase
 from variants.tests.factories import CaseFactory
 
 
-class TestQueryPresetsSetViewSet(ProjectAPIPermissionTestBase):
+class TestQueryPresetsSetViewSet(VarfishApiPermissionTestBase):
 
     def setUp(self):
         super().setUp()
@@ -202,7 +202,7 @@ class TestQueryPresetsSetViewSet(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="DELETE", cleanup_method=cleanup)
 
 
-class TestQueryPresetsVersionSetViewSet(ProjectAPIPermissionTestBase):
+class TestQueryPresetsVersionSetViewSet(VarfishApiPermissionTestBase):
 
     def setUp(self):
         super().setUp()
@@ -353,7 +353,7 @@ class TestQueryPresetsVersionSetViewSet(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="DELETE", cleanup_method=cleanup)
 
 
-class TestQueryPresetsFrequencyViewSet(ProjectAPIPermissionTestBase):
+class TestQueryPresetsFrequencyViewSet(VarfishApiPermissionTestBase):
 
     def setUp(self):
         super().setUp()
@@ -507,7 +507,7 @@ class TestQueryPresetsFrequencyViewSet(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="DELETE", cleanup_method=cleanup)
 
 
-class TestQueryPresetsQualityViewSet(ProjectAPIPermissionTestBase):
+class TestQueryPresetsQualityViewSet(VarfishApiPermissionTestBase):
 
     def setUp(self):
         super().setUp()
@@ -659,7 +659,7 @@ class TestQueryPresetsQualityViewSet(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="DELETE", cleanup_method=cleanup)
 
 
-class TestQueryPresetsConsequenceViewSet(ProjectAPIPermissionTestBase):
+class TestQueryPresetsConsequenceViewSet(VarfishApiPermissionTestBase):
 
     def setUp(self):
         super().setUp()
@@ -813,7 +813,7 @@ class TestQueryPresetsConsequenceViewSet(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="DELETE", cleanup_method=cleanup)
 
 
-class TestQueryPresetsLocusViewSet(ProjectAPIPermissionTestBase):
+class TestQueryPresetsLocusViewSet(VarfishApiPermissionTestBase):
 
     def setUp(self):
         super().setUp()
@@ -963,7 +963,7 @@ class TestQueryPresetsLocusViewSet(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="DELETE", cleanup_method=cleanup)
 
 
-class TestQueryPresetsPhenotypePrioViewSet(ProjectAPIPermissionTestBase):
+class TestQueryPresetsPhenotypePrioViewSet(VarfishApiPermissionTestBase):
 
     def setUp(self):
         super().setUp()
@@ -1117,7 +1117,7 @@ class TestQueryPresetsPhenotypePrioViewSet(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="DELETE", cleanup_method=cleanup)
 
 
-class TestQueryPresetsVariantPrioViewSet(ProjectAPIPermissionTestBase):
+class TestQueryPresetsVariantPrioViewSet(VarfishApiPermissionTestBase):
 
     def setUp(self):
         super().setUp()
@@ -1271,7 +1271,7 @@ class TestQueryPresetsVariantPrioViewSet(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="DELETE", cleanup_method=cleanup)
 
 
-class TestQueryPresetsColumnsViewSet(ProjectAPIPermissionTestBase):
+class TestQueryPresetsColumnsViewSet(VarfishApiPermissionTestBase):
 
     def setUp(self):
         super().setUp()
@@ -1423,7 +1423,7 @@ class TestQueryPresetsColumnsViewSet(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="DELETE", cleanup_method=cleanup)
 
 
-class TestQueryPresetsClinvarViewSet(ProjectAPIPermissionTestBase):
+class TestQueryPresetsClinvarViewSet(VarfishApiPermissionTestBase):
 
     def setUp(self):
         super().setUp()
@@ -1575,7 +1575,7 @@ class TestQueryPresetsClinvarViewSet(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="DELETE", cleanup_method=cleanup)
 
 
-class TestPredefinedQueryViewSet(ProjectAPIPermissionTestBase):
+class TestPredefinedQueryViewSet(VarfishApiPermissionTestBase):
 
     def setUp(self):
         super().setUp()
@@ -1725,7 +1725,7 @@ class TestPredefinedQueryViewSet(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="DELETE", cleanup_method=cleanup)
 
 
-class TestQuerySettingsViewSet(ProjectAPIPermissionTestBase):
+class TestQuerySettingsViewSet(VarfishApiPermissionTestBase):
 
     def setUp(self):
         super().setUp()
@@ -1926,7 +1926,7 @@ class TestQuerySettingsViewSet(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="DELETE", cleanup_method=cleanup)
 
 
-class TestQueryViewSet(ProjectAPIPermissionTestBase):
+class TestQueryViewSet(VarfishApiPermissionTestBase):
 
     def setUp(self):
         super().setUp()
@@ -2196,7 +2196,7 @@ class TestQueryViewSet(ProjectAPIPermissionTestBase):
         )
 
 
-class TestQueryExecutionViewSet(ProjectAPIPermissionTestBase):
+class TestQueryExecutionViewSet(VarfishApiPermissionTestBase):
 
     def setUp(self):
         super().setUp()
@@ -2250,7 +2250,7 @@ class TestQueryExecutionViewSet(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="GET")
 
 
-class TestResultSetViewSet(ProjectAPIPermissionTestBase):
+class TestResultSetViewSet(VarfishApiPermissionTestBase):
 
     def setUp(self):
         super().setUp()
@@ -2305,7 +2305,7 @@ class TestResultSetViewSet(ProjectAPIPermissionTestBase):
         self.assert_response(url, bad_users_403, 403, method="GET")
 
 
-class TestResultRowViewSet(ProjectAPIPermissionTestBase):
+class TestResultRowViewSet(VarfishApiPermissionTestBase):
 
     def setUp(self):
         super().setUp()

@@ -8,11 +8,7 @@ from drf_spectacular.utils import OpenApiParameter, extend_schema, extend_schema
 from modelcluster.queryset import FakeQuerySet
 from projectroles.app_settings import AppSettingAPI
 from projectroles.models import Project
-from projectroles.views_api import (
-    SODARAPIBaseMixin,
-    SODARAPIBaseProjectMixin,
-    SODARAPIProjectPermission,
-)
+from projectroles.views_api import SODARAPIBaseProjectMixin, SODARAPIProjectPermission
 from rest_framework.generics import (
     ListAPIView,
     ListCreateAPIView,
@@ -162,7 +158,7 @@ class CasesApiPermission(SODARAPIProjectPermission):
         return case.project
 
 
-class CaseApiBaseMixin(SODARAPIBaseMixin):
+class CaseApiBaseMixin:
     """Mixin to enforce project-based permissions."""
 
     lookup_field = "sodar_uuid"

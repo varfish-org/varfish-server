@@ -1,10 +1,10 @@
 from django.urls import reverse
-from projectroles.tests.test_permissions_api import ProjectAPIPermissionTestBase
 
+from varfish.tests.helpers import VarfishApiPermissionTestBase
 from variants.tests.factories import CaseFactory
 
 
-class TestCaseUserAnnotatedVariantsAjaxView(ProjectAPIPermissionTestBase):
+class TestCaseUserAnnotatedVariantsAjaxView(VarfishApiPermissionTestBase):
     def setUp(self):
         super().setUp()
         self.case = CaseFactory(project=self.project)

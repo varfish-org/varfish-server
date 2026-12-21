@@ -2,14 +2,15 @@ import re
 
 from django.urls import reverse
 import jsonmatch
-from projectroles.tests.test_permissions_api import ProjectAPIPermissionTestBase
 import requests_mock
+
+from varfish.tests.helpers import VarfishApiPermissionTestBase
 
 RE_UUID4 = re.compile(r"^[0-9a-f-]+$")
 RE_DATETIME = re.compile(r"^\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
 
 
-class TestBeaconInfoAjaxView(ProjectAPIPermissionTestBase):
+class TestBeaconInfoAjaxView(VarfishApiPermissionTestBase):
     """Permission tests for the AJAX views dealing with Organisation."""
 
     def setUp(self):

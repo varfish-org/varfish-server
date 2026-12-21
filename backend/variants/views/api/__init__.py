@@ -155,6 +155,9 @@ class CreatedAtCursorPagination(CursorPagination):
 class VariantsApiBaseMixin(SODARAPIGenericProjectMixin):
     """Mixin to enforce project-based permissions."""
 
+    renderer_classes = [VarfishApiRenderer]
+    versioning_class = VarfishApiVersioning
+
     permission_classes = [SODARAPIProjectPermission]
 
 
