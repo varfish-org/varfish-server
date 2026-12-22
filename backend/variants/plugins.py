@@ -4,7 +4,7 @@ from bgjobs.plugins import BackgroundJobsPluginPoint
 from django.utils.functional import lazy
 from djangoplugins.point import PluginPoint
 from projectroles.constants import get_sodar_constants
-from projectroles.plugins import ProjectAppPluginPoint
+from projectroles.plugins import PluginObjectLink, ProjectAppPluginPoint
 
 from svs.query_presets import INHOUSE_CARRIER_THRESHOLDS_DEFAULT
 from variants.models import (
@@ -317,18 +317,18 @@ class ProjectAppPlugin(ProjectAppPluginPoint):
         label to be shown to the user for linking.
         :param model_str: Object class (string)
         :param uuid: sodar_uuid of the referred object
-        :return: Dict or None if not found
+        :return: PluginObjectLink or None if not found
         """
         obj = self.get_object(eval(model_str), uuid)
 
         if isinstance(obj, SmallVariantComment):
-            return {"url": obj.get_absolute_url(), "label": obj.shortened_text()}
+            return PluginObjectLink(url=obj.get_absolute_url(), name=obj.shortened_text())
         elif isinstance(obj, SmallVariantFlags):
-            return {"url": obj.get_absolute_url(), "label": obj.human_readable()}
+            return PluginObjectLink(url=obj.get_absolute_url(), name=obj.human_readable())
         elif isinstance(obj, CaseComments):
-            return {"url": obj.get_absolute_url(), "label": obj.shortened_text()}
+            return PluginObjectLink(url=obj.get_absolute_url(), name=obj.shortened_text())
         elif isinstance(obj, Case):
-            return {"url": obj.get_absolute_url(), "label": obj.name}
+            return PluginObjectLink(url=obj.get_absolute_url(), name=obj.name)
 
         return None
 
