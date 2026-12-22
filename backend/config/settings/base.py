@@ -1046,6 +1046,11 @@ if ENABLE_OIDC:
 # STORAGE CONFIGURATION
 # ------------------------------------------------------------------------------
 
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+}
+
 # Uploaded Media Files
 # ------------------------
 # See: http://django-storages.readthedocs.io/en/latest/index.html
@@ -1074,7 +1079,7 @@ if ENABLE_S3:
     # URL that handles the media served from MEDIA_ROOT, used for managing
     # stored files.
     MEDIA_URL = "http://localhost/-minio/%s/" % AWS_STORAGE_BUCKET_NAME
-    DEFAULT_FILE_STORAGE = "storages.backends.s3boto3.S3Boto3Storage"
+    STORAGES["default"] = {"BACKEND": "storages.backends.s3boto3.S3Boto3Storage"}
 
 
 # ICONIFY CONFIGURATION
