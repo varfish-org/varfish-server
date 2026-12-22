@@ -118,8 +118,6 @@ HEADER_FIXED = (
     ("summary_pathogenicity_label", "ClinVar pathogenicity summary", str),
     ("summary_review_status_label", "ClinVar review status summary", str),
 )
-if settings.KIOSK_MODE:
-    HEADER_FIXED = tuple(filter(lambda x: not x[0].startswith("inhouse_"), HEADER_FIXED))
 
 #: Names of the phenotype-scoring header columns.
 HEADERS_PHENO_SCORES = (

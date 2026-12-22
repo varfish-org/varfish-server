@@ -4,8 +4,7 @@ We do glass-box-tests here and mock out the called functions only.  The function
 separately but that's fine.
 """
 
-from unittest import mock
-from unittest.mock import Mock, call, patch
+from unittest.mock import Mock, patch
 
 from bgjobs.models import BackgroundJob
 from projectroles.models import Project
@@ -62,20 +61,15 @@ class RefreshVariantsSmallVariantSummaryTest(TestCase):
         mock_refresh_variants_smallvariantsummary.assert_called_once_with()
 
 
-class ClearOldKioskCasesTest(TestCase):
-    @patch("variants.models.clear_old_kiosk_cases")
-    def test_calls_correct_function(self, mock_clear_old_kiosk_cases):
-        tasks.clear_old_kiosk_cases()
-        mock_clear_old_kiosk_cases.assert_called_once_with()
-
-
 class SetupPeriodicTasksTest(TestCase):
     def test_calls_correct_function(self):
         sender = Mock()
         tasks.setup_periodic_tasks(sender)
-        sender.add_periodic_task.assert_has_calls(
+        self.assertEqual(
+            [c.kwargs["sig"].task for c in sender.add_periodic_task.call_args_list],
             [
-                call(schedule=mock.ANY, sig=mock.ANY),
-                call(schedule=mock.ANY, sig=mock.ANY),
-            ]
+                "variants.tasks.clear_expired_exported_files",
+                "variants.tasks.clear_inactive_variant_sets",
+                "variants.tasks.refresh_variants_smallvariantsummary",
+            ],
         )

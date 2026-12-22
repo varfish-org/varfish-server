@@ -27,7 +27,6 @@ from variants.models import (
     Case,
     ClearExpiredExportedFilesBgJob,
     ClearInactiveVariantSetsBgJob,
-    ClearOldKioskCasesBgJob,
     ComputeProjectVariantsStatsBgJob,
     DeleteCaseBgJob,
     DistillerSubmissionBgJob,
@@ -675,19 +674,6 @@ class ClearInactiveVariantSetsJobDetailView(
     permission_required = "bgjobs.view_site_bgjobs"
     template_name = "variants/maintenance_job_detail.html"
     model = ClearInactiveVariantSetsBgJob
-    slug_url_kwarg = "job"
-    slug_field = "sodar_uuid"
-    paginate_by = getattr(settings, "BGJOBS_PAGINATION", BGJOBS_DEFAULT_PAGINATION)
-
-
-# TODO keep
-class ClearOldKioskCasesJobDetailView(
-    LoggedInPermissionMixin,
-    DetailView,
-):
-    permission_required = "bgjobs.view_site_bgjobs"
-    template_name = "variants/maintenance_job_detail.html"
-    model = ClearOldKioskCasesBgJob
     slug_url_kwarg = "job"
     slug_field = "sodar_uuid"
     paginate_by = getattr(settings, "BGJOBS_PAGINATION", BGJOBS_DEFAULT_PAGINATION)

@@ -140,11 +140,6 @@ ui_urlpatterns = [
         name="clear-inactive-variant-set-job",
     ),
     path(
-        "clear-old-kiosk-cases-job/<uuid:job>/",
-        view=views.ClearOldKioskCasesJobDetailView.as_view(),
-        name="clear-old-kiosk-cases-job-detail",
-    ),
-    path(
         "refresh-small-variant-summaries-job/<uuid:job>/",
         view=views.RefreshSmallVariantSummaryJobDetailView.as_view(),
         name="refresh-small-variant-summaries-job-detail",

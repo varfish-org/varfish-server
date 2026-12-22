@@ -63,7 +63,6 @@ The development documentation can be found at `varfish-dev-docs.readthedocs.io <
     :titlesonly:
 
     tutorials_igv
-    tutorials_kiosk
 
 .. toctree::
     :maxdepth: 1
