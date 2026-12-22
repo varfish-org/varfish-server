@@ -75,12 +75,12 @@ INSTALLED_APPS += ["gunicorn"]
 # # URL that handles the media served from MEDIA_ROOT, used for managing
 # # stored files.
 # MEDIA_URL = "https://s3.amazonaws.com/%s/" % AWS_STORAGE_BUCKET_NAME
-# DEFAULT_FILE_STORAGE = "storages.backends.s3boto3.S3Boto3Storage"
+# STORAGES["default"] = {"BACKEND": "storages.backends.s3boto3.S3Boto3Storage"}
 
 
 # Static Assets
 # ------------------------
-STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
+STORAGES["staticfiles"] = {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"}
 
 # Add optonal custom directory for static includes at deployment stage
 STATICFILES_DIRS += env.list("CUSTOM_STATIC_DIR", default=[])
