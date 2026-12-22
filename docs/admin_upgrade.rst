@@ -28,6 +28,16 @@ You can then apply the patch to your database with the following command.
 
 You can find out more details, give feedback, and ask for help `in this Github discussion <https://github.com/varfish-org/varfish-server/discussions/451>`__.
 
+----------------------------
+v1.4.* to the next release
+----------------------------
+
+**Kiosk mode removed.**
+Kiosk mode has been removed, together with all ``VARFISH_KIOSK_*`` environment variables, the ``clear_old_kiosk_cases`` management command and its nightly background task.
+django-sodar-core, which VarFish is based on, has dropped kiosk mode as well.
+Remove any ``VARFISH_KIOSK_*`` variables from your environment.
+The database migration drops the tables of the kiosk background jobs; existing background job entries of these types remain in the job list.
+
 ----------------
 v1.2.* to v2.*.*
 ----------------

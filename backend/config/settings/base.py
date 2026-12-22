@@ -333,45 +333,10 @@ SERVE_FRONTEND = True
 # Query timeout in seconds, "0" to disable.
 QUERY_TIMEOUT = env.int("VARFISH_QUERY_TIMEOUT", 600) or None
 
-# KIOSK-MODE RELATED
-# ------------------------------------------------------------------------------
-# Enable/disable kiosk mode.
-KIOSK_MODE = env.bool("VARFISH_KIOSK_MODE", False)
-# Name of the Kiosk user
-KIOSK_USER = env.str("VARFISH_KIOSK_USER", "kiosk_user")
-# Name of top-level category with kiosk cases.
-KIOSK_CAT = "VarFish Kiosk"
-# Name of project below that Kategory (mandatory structure from SODAR core).
-KIOSK_PROJ_PREFIX = "Cases"
-# Define conda path for loading varfish-annotator environment
-KIOSK_CONDA_PATH = env.str("VARFISH_KIOSK_CONDA_PATH", "")
-# Varfish Annotator database path
-KIOSK_VARFISH_ANNOTATOR_DB_PATH = env.str("VARFISH_KIOSK_VARFISH_ANNOTATOR_DB_PATH", "")
-# Varfish Annotator ensembl ser path
-KIOSK_VARFISH_ANNOTATOR_ENSEMBL_SER_PATH = env.str(
-    "VARFISH_KIOSK_VARFISH_ANNOTATOR_ENSEMBL_SER_PATH", ""
-)
-# Varfish Annotator refseq ser path
-KIOSK_VARFISH_ANNOTATOR_REFSEQ_SER_PATH = env.str(
-    "VARFISH_KIOSK_VARFISH_ANNOTATOR_REFSEQ_SER_PATH", ""
-)
-# Varfish Annotator reference path
-KIOSK_VARFISH_ANNOTATOR_REFERENCE_PATH = env.str(
-    "VARFISH_KIOSK_VARFISH_ANNOTATOR_REFERENCE_PATH", ""
-)
-# Varfish Annotator release
-KIOSK_VARFISH_ANNOTATOR_RELEASE = env.str("VARFISH_KIOSK_VARFISH_ANNOTATOR_RELEASE", "GRCh37")
-# Activate Kiosk mode in project roles
-PROJECTROLES_KIOSK_MODE = KIOSK_MODE
 # Set limit for delegate roles per project to 1.
 PROJECTROLES_DELEGATE_LIMIT = 1
 # Allow including of additional HTML into the head.
 PROJECTROLES_INLINE_HEAD_INCLUDE = env.str("PROJECTROLES_INLINE_HEAD_INCLUDE", "")
-
-# Enable VarFishKioskUserMiddlerware in Kiosk mode.
-if KIOSK_MODE:
-    logger.info("Enabling VarFishKioskUserMiddleware")
-    MIDDLEWARE += ["varfish.utils.VarFishKioskUserMiddleware"]
 
 
 # FIXTURE CONFIGURATION
@@ -742,10 +707,7 @@ VARFISH_ENABLE_BEACON_SITE = env.bool("VARFISH_ENABLE_BEACON_SITE", default=Fals
 # Your common stuff: Below this line define 3rd party library settings
 # ------------------------------------------------------------------------------
 
-if KIOSK_MODE:
-    SITE_TITLE = "VarFish (Kiosk)"
-else:
-    SITE_TITLE = "VarFish"
+SITE_TITLE = "VarFish"
 SITE_SUBTITLE = env.str("SITE_SUBTITLE", "Bollonaster")
 SITE_INSTANCE_TITLE = env.str("SITE_INSTANCE_TITLE", "Deployment Instance Name")
 
@@ -754,7 +716,7 @@ PROJECTROLES_INVITE_EXPIRY_DAYS = env.int("PROJECTROLES_INVITE_EXPIRY_DAYS", 14)
 PROJECTROLES_SEND_EMAIL = env.bool("PROJECTROLES_SEND_EMAIL", False)
 PROJECTROLES_HELP_HIGHLIGHT_DAYS = 7
 
-PROJECTROLES_ENABLE_SEARCH = not KIOSK_MODE
+PROJECTROLES_ENABLE_SEARCH = True
 PROJECTROLES_SEARCH_PAGINATION = 5
 
 PROJECTROLES_SITE_MODE = env.str("PROJECTROLES_SITE_MODE", "TARGET")

@@ -391,5 +391,4 @@ Undocumented Configuration
 
 The following list remains a points to implement with Docker Compose and document.
 
-- Kiosk Mode
 - Updating Extras Data

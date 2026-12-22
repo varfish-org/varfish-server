@@ -98,13 +98,13 @@ collectstatic: geticons frontend-vite
 
 .PHONY: test
 test: collectstatic
-	VARFISH_KIOSK_MODE=0 pipenv run coverage run manage.py test -v2 --settings=config.settings.test
+	pipenv run coverage run manage.py test -v2 --settings=config.settings.test
 	pipenv run coverage xml
 	pipenv run coverage report
 
 .PHONY: _snap
 _snap: collectstatic
-	VARFISH_KIOSK_MODE=0 pipenv run coverage run manage.py test -v2 --settings=config.settings.test --snapshot-update
+	pipenv run coverage run manage.py test -v2 --settings=config.settings.test --snapshot-update
 
 .PHONY: snap
 snap: _snap format

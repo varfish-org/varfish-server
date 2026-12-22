@@ -14,7 +14,6 @@ from variants.models import (
     CaseComments,
     ClearExpiredExportedFilesBgJob,
     ClearInactiveVariantSetsBgJob,
-    ClearOldKioskCasesBgJob,
     ComputeProjectVariantsStatsBgJob,
     DistillerSubmissionBgJob,
     ExportFileBgJob,
@@ -355,7 +354,6 @@ class BackgroundJobsPlugin(BackgroundJobsPluginPoint):
         ImportVariantsBgJob.spec_name: ImportVariantsBgJob,
         ClearExpiredExportedFilesBgJob.spec_name: ClearExpiredExportedFilesBgJob,
         ClearInactiveVariantSetsBgJob.spec_name: ClearInactiveVariantSetsBgJob,
-        ClearOldKioskCasesBgJob.spec_name: ClearOldKioskCasesBgJob,
         RefreshSmallVariantSummaryBgJob.spec_name: RefreshSmallVariantSummaryBgJob,
     }
 
