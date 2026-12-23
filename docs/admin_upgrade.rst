@@ -55,7 +55,13 @@ This only affects you if you do not use the Docker image.
 
 **Optional login lockout.**
 django-axes is now installed and can lock accounts after repeated failed logins.
-It is off by default; set ``AXES_ENABLED=1`` to enable it and see the `django-axes documentation <https://django-axes.readthedocs.io/>`__ for the ``AXES_*`` settings.
+It is off by default.
+With ``AXES_ENABLED=1``, failed logins are only recorded.
+To lock accounts after ``AXES_FAILURE_LIMIT`` failed logins (default 5), also set ``AXES_LOCK_OUT_AT_FAILURE=1``.
+Client IP addresses are not stored by default (``AXES_DISABLE_CLIENT_IP_STORAGE=1``), so all failed logins share the same empty address.
+In that case also set ``AXES_LOCKOUT_PARAMETERS=username``; with the default ``ip_address,username``, failed logins by anyone would lock out all users.
+Locked accounts stay locked until an administrator resets them (``python manage.py axes_reset``), unless ``AXES_COOLOFF_TIME`` (in hours) is set.
+See the `django-axes documentation <https://django-axes.readthedocs.io/>`__ for details.
 
 ----------------
 v1.2.* to v2.*.*

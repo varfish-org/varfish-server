@@ -291,7 +291,7 @@ class Command(BaseCommand):
                 "import_data_user": "",
             }
             for setting_name, value in setting_value.items():
-                if project_settings.get(setting_name) != value:
+                if project_settings.get(f"settings.cases_import.{setting_name}") != value:
                     app_settings.set(
                         plugin_name="cases_import",
                         setting_name=setting_name,
