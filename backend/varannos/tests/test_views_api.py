@@ -38,7 +38,7 @@ class TestVarAnnoSetApiViews(ApiViewTestBase):
             entry.pop("date_created")  # complex; not worth testing
             entry.pop("date_modified")  # the same
             response_content.append(entry)
-        self.assertEquals(response_content, expected)
+        self.assertEqual(response_content, expected)
 
     def test_create(self):
         post_data = {
@@ -174,7 +174,7 @@ class TestVarAnnoSetEntryApiViews(ApiViewTestBase):
             response_content.append(entry)
 
         self.assertDictEqual(response_content[0], expected[0])
-        self.assertEquals(response_content, expected)
+        self.assertEqual(response_content, expected)
 
     def test_create(self):
         post_data = {

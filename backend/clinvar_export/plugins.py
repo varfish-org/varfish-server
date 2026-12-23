@@ -15,7 +15,7 @@ class ProjectAppPlugin(ProjectAppPluginPoint):
     app_permission = "xxx.view_data"  # INVALID => only superusers
     search_enable = False
     search_types = []
-    app_settings = {}
+    app_settings = []
 
     def get_object_link(self, model_str, uuid):
         return None

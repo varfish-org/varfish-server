@@ -4,7 +4,7 @@ from django.conf import settings
 from django.forms import model_to_dict
 from django.urls import reverse
 from freezegun import freeze_time
-from projectroles.tests.test_views_api import EMPTY_KNOX_TOKEN
+from projectroles.tests.base import EMPTY_KNOX_TOKEN
 
 from cases_qc.tests.helpers import flatten_via_json
 from svs.tests.factories import SvQueryResultSetFactory
@@ -167,7 +167,7 @@ class TestCaseApiViews(ApiViewTestBase):
             response_content = []
             for entry in response.data["results"]:  # remove some warts
                 response_content.append(dict(entry))
-            self.assertEquals(flatten_via_json(response_content), flatten_via_json(expected))
+            self.assertEqual(flatten_via_json(response_content), flatten_via_json(expected))
 
     def _test_retrieve_with_invalid_x(self, media_type=None, version=None):
         with self.login(self.superuser):

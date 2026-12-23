@@ -119,7 +119,7 @@ jobs:
         with:
           # We need to fix the patch version here otherwise, snapshot tests
           # with randomness will / may fail.
-          python-version: "3.11"
+          python-version: "3.12"
 
       - name: Install pip and Pipenv
         run: |
@@ -174,7 +174,7 @@ jobs:
       - name: Install Python
         uses: actions/setup-python@v7
         with:
-          python-version: "3.11"
+          python-version: "3.12"
 
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -185,7 +185,7 @@ jobs:
       - name: Install Python
         uses: actions/setup-python@v7
         with:
-          python-version: "3.11"
+          python-version: "3.12"
 
       - name: Install pip and Pipenv
         run: pip install -U pip pipenv

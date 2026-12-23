@@ -27,7 +27,7 @@ from django.urls import reverse
 from django.utils import timezone
 from postgres_copy import CopyManager
 from projectroles.app_settings import AppSettingAPI
-from projectroles.plugins import get_backend_api
+from projectroles.plugins import PluginAPI
 from sqlalchemy import and_, func, select
 
 from varfish.utils import JSONField
@@ -754,7 +754,7 @@ class DeleteCase:
 
 
 def run_delete_case_bg_job(pk):
-    timeline = get_backend_api("timeline_backend")
+    timeline = PluginAPI().get_backend_api("timeline_backend")
     job = DeleteCaseBgJob.objects.get(pk=pk)
     started = timezone.now()
     with job.marks():

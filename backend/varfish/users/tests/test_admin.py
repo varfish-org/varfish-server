@@ -1,3 +1,4 @@
+from django.urls import reverse
 from test_plus.test import TestCase
 
 from ..admin import MyUserCreationForm
@@ -41,3 +42,14 @@ class TestMyUserCreationForm(TestCase):
         # The form.errors dict should contain a single error called 'username'
         self.assertTrue(len(form.errors) == 1)
         self.assertTrue("username" in form.errors)
+
+
+class TestMyUserAdmin(TestCase):
+    def test_change_page_shows_sodar_user_fields(self):
+        superuser = self.make_user("superuser")
+        superuser.is_superuser = superuser.is_staff = True
+        superuser.save()
+        self.client.force_login(superuser)
+        response = self.client.get(reverse("admin:users_user_change", args=[superuser.pk]))
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("enable_update", response.context["adminform"].form.fields)

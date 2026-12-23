@@ -139,30 +139,30 @@ class CaseImportActionCreateTest(ApiViewTestBase):
 
     def test_create_action_create_as_state_draft_succeeds(self):
         """POST action=create state=draft => succeeds"""
-        self.assertEquals(BackgroundJob.objects.count(), 0)
-        self.assertEquals(CaseImportBackgroundJob.objects.count(), 0)
+        self.assertEqual(BackgroundJob.objects.count(), 0)
+        self.assertEqual(CaseImportBackgroundJob.objects.count(), 0)
 
         self._test_create_action_create_with_state_succeeds(CaseImportAction.STATE_DRAFT)
 
-        self.assertEquals(BackgroundJob.objects.count(), 0)
-        self.assertEquals(CaseImportBackgroundJob.objects.count(), 0)
+        self.assertEqual(BackgroundJob.objects.count(), 0)
+        self.assertEqual(CaseImportBackgroundJob.objects.count(), 0)
 
     @patch("cases_import.models.run_caseimportactionbackgroundjob")
     def test_create_action_create_as_state_submitted_succeeds(self, mock_run):
         """POST action=create state=submitted => succeeds, triggers job"""
-        self.assertEquals(BackgroundJob.objects.count(), 0)
-        self.assertEquals(CaseImportBackgroundJob.objects.count(), 0)
+        self.assertEqual(BackgroundJob.objects.count(), 0)
+        self.assertEqual(CaseImportBackgroundJob.objects.count(), 0)
 
         self._test_create_action_create_with_state_succeeds(CaseImportAction.STATE_SUBMITTED)
 
-        self.assertEquals(BackgroundJob.objects.count(), 1)
-        self.assertEquals(CaseImportBackgroundJob.objects.count(), 1)
+        self.assertEqual(BackgroundJob.objects.count(), 1)
+        self.assertEqual(CaseImportBackgroundJob.objects.count(), 1)
 
         caseimportaction = CaseImportAction.objects.all()[0]
         backgroundjob = BackgroundJob.objects.all()[0]
         caseimportbackgroundjob = CaseImportBackgroundJob.objects.all()[0]
-        self.assertEquals(caseimportbackgroundjob.bg_job.pk, backgroundjob.pk)
-        self.assertEquals(caseimportbackgroundjob.caseimportaction.pk, caseimportaction.pk)
+        self.assertEqual(caseimportbackgroundjob.bg_job.pk, backgroundjob.pk)
+        self.assertEqual(caseimportbackgroundjob.caseimportaction.pk, caseimportaction.pk)
 
         mock_run.assert_called_once_with(pk=caseimportbackgroundjob.pk)
 
@@ -270,30 +270,30 @@ class CaseImportActionCreateTest(ApiViewTestBase):
 
     def test_create_action_update_as_state_draft_succeeds(self):
         """POST action=update state=draft => succeeds"""
-        self.assertEquals(BackgroundJob.objects.count(), 0)
-        self.assertEquals(CaseImportBackgroundJob.objects.count(), 0)
+        self.assertEqual(BackgroundJob.objects.count(), 0)
+        self.assertEqual(CaseImportBackgroundJob.objects.count(), 0)
 
         self._test_create_action_update_with_state_succeeds(CaseImportAction.STATE_DRAFT)
 
-        self.assertEquals(BackgroundJob.objects.count(), 0)
-        self.assertEquals(CaseImportBackgroundJob.objects.count(), 0)
+        self.assertEqual(BackgroundJob.objects.count(), 0)
+        self.assertEqual(CaseImportBackgroundJob.objects.count(), 0)
 
     @patch("cases_import.models.run_caseimportactionbackgroundjob")
     def test_create_action_update_as_state_submitted_succeeds(self, mock_run):
         """POST action=update state=submitted => succeeds, triggers job"""
-        self.assertEquals(BackgroundJob.objects.count(), 0)
-        self.assertEquals(CaseImportBackgroundJob.objects.count(), 0)
+        self.assertEqual(BackgroundJob.objects.count(), 0)
+        self.assertEqual(CaseImportBackgroundJob.objects.count(), 0)
 
         self._test_create_action_update_with_state_succeeds(CaseImportAction.STATE_SUBMITTED)
 
-        self.assertEquals(BackgroundJob.objects.count(), 1)
-        self.assertEquals(CaseImportBackgroundJob.objects.count(), 1)
+        self.assertEqual(BackgroundJob.objects.count(), 1)
+        self.assertEqual(CaseImportBackgroundJob.objects.count(), 1)
 
         caseimportaction = CaseImportAction.objects.all()[0]
         backgroundjob = BackgroundJob.objects.all()[0]
         caseimportbackgroundjob = CaseImportBackgroundJob.objects.all()[0]
-        self.assertEquals(caseimportbackgroundjob.bg_job.pk, backgroundjob.pk)
-        self.assertEquals(caseimportbackgroundjob.caseimportaction.pk, caseimportaction.pk)
+        self.assertEqual(caseimportbackgroundjob.bg_job.pk, backgroundjob.pk)
+        self.assertEqual(caseimportbackgroundjob.caseimportaction.pk, caseimportaction.pk)
 
         mock_run.assert_called_once_with(pk=caseimportbackgroundjob.pk)
 
@@ -406,27 +406,27 @@ class CaseImportActionCreateTest(ApiViewTestBase):
 
     def test_create_action_delete_as_state_draft_succeeds(self):
         """POST action=delete state=draft => succeeds"""
-        self.assertEquals(BackgroundJob.objects.count(), 0)
-        self.assertEquals(CaseImportBackgroundJob.objects.count(), 0)
+        self.assertEqual(BackgroundJob.objects.count(), 0)
+        self.assertEqual(CaseImportBackgroundJob.objects.count(), 0)
 
         self._test_create_action_delete_with_state_succeeds(CaseImportAction.STATE_DRAFT)
 
-        self.assertEquals(BackgroundJob.objects.count(), 0)
-        self.assertEquals(CaseImportBackgroundJob.objects.count(), 0)
+        self.assertEqual(BackgroundJob.objects.count(), 0)
+        self.assertEqual(CaseImportBackgroundJob.objects.count(), 0)
 
     @patch("cases_import.models.run_caseimportactionbackgroundjob")
     def test_create_action_delete_as_state_submitted_succeeds(self, mock_run):
         """POST action=delete state=draft => succeeds, triggers job"""
-        self.assertEquals(BackgroundJob.objects.count(), 0)
-        self.assertEquals(CaseImportBackgroundJob.objects.count(), 0)
+        self.assertEqual(BackgroundJob.objects.count(), 0)
+        self.assertEqual(CaseImportBackgroundJob.objects.count(), 0)
 
         self._test_create_action_delete_with_state_succeeds(CaseImportAction.STATE_SUBMITTED)
 
         caseimportaction = CaseImportAction.objects.all()[0]
         backgroundjob = BackgroundJob.objects.all()[0]
         caseimportbackgroundjob = CaseImportBackgroundJob.objects.all()[0]
-        self.assertEquals(caseimportbackgroundjob.bg_job.pk, backgroundjob.pk)
-        self.assertEquals(caseimportbackgroundjob.caseimportaction.pk, caseimportaction.pk)
+        self.assertEqual(caseimportbackgroundjob.bg_job.pk, backgroundjob.pk)
+        self.assertEqual(caseimportbackgroundjob.caseimportaction.pk, caseimportaction.pk)
 
         mock_run.assert_called_once_with(pk=caseimportbackgroundjob.pk)
 
@@ -547,30 +547,30 @@ class CaseImportActionUpdateTest(ApiViewTestBase):
 
     def test_update_action_create_as_state_draft_succeeds(self):
         """PATCH action=create state=draft => succeeds"""
-        self.assertEquals(BackgroundJob.objects.count(), 0)
-        self.assertEquals(CaseImportBackgroundJob.objects.count(), 0)
+        self.assertEqual(BackgroundJob.objects.count(), 0)
+        self.assertEqual(CaseImportBackgroundJob.objects.count(), 0)
 
         self._test_update_action_create_with_state_succeeds(CaseImportAction.STATE_DRAFT)
 
-        self.assertEquals(BackgroundJob.objects.count(), 0)
-        self.assertEquals(CaseImportBackgroundJob.objects.count(), 0)
+        self.assertEqual(BackgroundJob.objects.count(), 0)
+        self.assertEqual(CaseImportBackgroundJob.objects.count(), 0)
 
     @patch("cases_import.models.run_caseimportactionbackgroundjob")
     def test_update_action_create_as_state_submitted_succeeds(self, mock_run):
         """PATCH action=create state=submitted => succeeds, triggers job"""
-        self.assertEquals(BackgroundJob.objects.count(), 0)
-        self.assertEquals(CaseImportBackgroundJob.objects.count(), 0)
+        self.assertEqual(BackgroundJob.objects.count(), 0)
+        self.assertEqual(CaseImportBackgroundJob.objects.count(), 0)
 
         self._test_update_action_create_with_state_succeeds(CaseImportAction.STATE_SUBMITTED)
 
-        self.assertEquals(BackgroundJob.objects.count(), 1)
-        self.assertEquals(CaseImportBackgroundJob.objects.count(), 1)
+        self.assertEqual(BackgroundJob.objects.count(), 1)
+        self.assertEqual(CaseImportBackgroundJob.objects.count(), 1)
 
         caseimportaction = CaseImportAction.objects.all()[0]
         backgroundjob = BackgroundJob.objects.all()[0]
         caseimportbackgroundjob = CaseImportBackgroundJob.objects.all()[0]
-        self.assertEquals(caseimportbackgroundjob.bg_job.pk, backgroundjob.pk)
-        self.assertEquals(caseimportbackgroundjob.caseimportaction.pk, caseimportaction.pk)
+        self.assertEqual(caseimportbackgroundjob.bg_job.pk, backgroundjob.pk)
+        self.assertEqual(caseimportbackgroundjob.caseimportaction.pk, caseimportaction.pk)
 
         mock_run.assert_called_once_with(pk=caseimportbackgroundjob.pk)
 
@@ -634,30 +634,30 @@ class CaseImportActionUpdateTest(ApiViewTestBase):
 
     def test_update_action_update_as_state_draft_succeeds(self):
         """PATCH action=update state=update => succeeds"""
-        self.assertEquals(BackgroundJob.objects.count(), 0)
-        self.assertEquals(CaseImportBackgroundJob.objects.count(), 0)
+        self.assertEqual(BackgroundJob.objects.count(), 0)
+        self.assertEqual(CaseImportBackgroundJob.objects.count(), 0)
 
         self._test_update_action_update_with_state_succeeds(CaseImportAction.STATE_DRAFT)
 
-        self.assertEquals(BackgroundJob.objects.count(), 0)
-        self.assertEquals(CaseImportBackgroundJob.objects.count(), 0)
+        self.assertEqual(BackgroundJob.objects.count(), 0)
+        self.assertEqual(CaseImportBackgroundJob.objects.count(), 0)
 
     @patch("cases_import.models.run_caseimportactionbackgroundjob")
     def test_update_action_update_as_state_submitted_succeeds(self, mock_run):
         """PATCH action=update state=submitted => succeeds, triggers job"""
-        self.assertEquals(BackgroundJob.objects.count(), 0)
-        self.assertEquals(CaseImportBackgroundJob.objects.count(), 0)
+        self.assertEqual(BackgroundJob.objects.count(), 0)
+        self.assertEqual(CaseImportBackgroundJob.objects.count(), 0)
 
         self._test_update_action_update_with_state_succeeds(CaseImportAction.STATE_SUBMITTED)
 
-        self.assertEquals(BackgroundJob.objects.count(), 1)
-        self.assertEquals(CaseImportBackgroundJob.objects.count(), 1)
+        self.assertEqual(BackgroundJob.objects.count(), 1)
+        self.assertEqual(CaseImportBackgroundJob.objects.count(), 1)
 
         caseimportaction = CaseImportAction.objects.all()[0]
         backgroundjob = BackgroundJob.objects.all()[0]
         caseimportbackgroundjob = CaseImportBackgroundJob.objects.all()[0]
-        self.assertEquals(caseimportbackgroundjob.bg_job.pk, backgroundjob.pk)
-        self.assertEquals(caseimportbackgroundjob.caseimportaction.pk, caseimportaction.pk)
+        self.assertEqual(caseimportbackgroundjob.bg_job.pk, backgroundjob.pk)
+        self.assertEqual(caseimportbackgroundjob.caseimportaction.pk, caseimportaction.pk)
 
         mock_run.assert_called_once_with(pk=caseimportbackgroundjob.pk)
 

@@ -142,7 +142,9 @@ class TestCaseListAjaxView(VarfishApiPermissionTestBase):
         url = reverse("cases:ajax-case-list", kwargs={"project": self.project.sodar_uuid})
         with self.login(self.user_contributor):
             # NB(2024-08-19): A call to listing all cases via AJAX triggered 67 queries, only 1 for fetching the cases.
-            with self.assertNumQueriesLessThan(68):
+            # NB(2026-12-22): 69 queries with sodar-core 1.5 (permission checks), still independent of
+            # the number of cases.
+            with self.assertNumQueriesLessThan(70):
                 response = self.client.get(url)
         self.assertEqual(response.status_code, 200)
 

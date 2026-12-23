@@ -64,5 +64,5 @@ class StructuralVariantQueryTestBase(TestBase):
                 fetch_case_and_query()
         else:
             result_wrapper = fetch_case_and_query()
-            self.assertEquals(expected_count, len(result_wrapper.result_rows))
+            self.assertEqual(expected_count, len(result_wrapper.result_rows))
             return result_wrapper

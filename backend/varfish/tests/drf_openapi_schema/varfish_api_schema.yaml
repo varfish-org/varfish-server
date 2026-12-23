@@ -4524,6 +4524,46 @@ paths:
               schema:
                 $ref: '#/components/schemas/SeqvarsResultSet'
           description: ''
+  /tokens/api/login:
+    post:
+      operationId: tokens_api_login_create
+      description: |-
+        Create and return an API access token for a user logging in with basic
+        authentication. Deletes any previously existing tokens for the user.
+
+        The returned token string is only visible once and should be stored upon
+        retrieval.
+
+        **URL:** ``/tokens/api/login``
+
+        **Methods:** ``POST``
+
+        **Parameters:**
+
+        - ``expiry``: Token expiration time in hours (integer, optional)
+        - ``sodar_label``: Token text label (string, optional, max. 256 characters)
+
+        **Returns:**
+
+        - ``delete_count``: Number of deleted previous tokens for the user (integer)
+        - ``expiry``: Expiry datetime for token (YYYY-MM-DDThh:mm:ssZ or None)
+        - ``sodar_label``: Token text label (string)
+        - ``token``: One-time visible API token (string)
+        - ``user_uuid`` User ``sodar_uuid`` value (string)
+      tags:
+      - tokens
+      security:
+      - basicAuth: []
+      - cookieAuth: []
+      - knoxApiToken: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/vnd.bihealth.sodar-core.tokens+json:
+              schema:
+                $ref: '#/components/schemas/TokenCreateLoginResponse'
+          description: ''
 components:
   schemas:
     ActionEnum:
@@ -8015,7 +8055,6 @@ components:
         genome_release:
           allOf:
           - $ref: '#/components/schemas/GenomeReleaseEnum'
-          default: grch37
           description: |-
             The file's reference genome.
 
@@ -8152,23 +8191,31 @@ components:
           title: Name of User
           maxLength: 255
         email:
-          type: string
-          format: email
           title: Email address
-          maxLength: 254
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
         additional_emails:
-          type: string
+          type: array
+          items: {}
           readOnly: true
         is_superuser:
           type: boolean
           title: Superuser status
           description: Designates that this user has all permissions without explicitly
             assigning them.
+        auth_type:
+          type: string
+          readOnly: true
         sodar_uuid:
           type: string
           readOnly: true
       required:
       - additional_emails
+      - auth_type
       - sodar_uuid
       - username
     SODARUserRequest:
@@ -8187,10 +8234,13 @@ components:
           title: Name of User
           maxLength: 255
         email:
-          type: string
-          format: email
           title: Email address
-          maxLength: 254
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
         is_superuser:
           type: boolean
           title: Superuser status
@@ -12694,7 +12744,6 @@ components:
         genome_release:
           allOf:
           - $ref: '#/components/schemas/GenomeReleaseEnum'
-          default: grch37
           description: |-
             The file's reference genome.
 
@@ -12718,7 +12767,6 @@ components:
         genome_release:
           allOf:
           - $ref: '#/components/schemas/GenomeReleaseEnum'
-          default: grch37
           description: |-
             The file's reference genome.
 
@@ -12760,6 +12808,22 @@ components:
       - label
       title: TermPydantic
       type: object
+    TokenCreateLoginResponse:
+      type: object
+      properties:
+        delete_count:
+          type: integer
+        expiry:
+          type: string
+        token:
+          type: string
+        user_uuid:
+          type: string
+      required:
+      - delete_count
+      - expiry
+      - token
+      - user_uuid
     UserAndGlobalSettings:
       type: object
       description: Serializer for ``UserAndGlobalSettingsSerializer``.

@@ -8,7 +8,7 @@ from tempfile import NamedTemporaryFile
 
 from django.conf import settings
 from django.utils import timezone
-from projectroles.plugins import get_backend_api
+from projectroles.plugins import PluginAPI
 import vcfpy
 import wrapt
 import xlsxwriter
@@ -944,7 +944,7 @@ EXPORTERS = {"tsv": CaseExporterTsv, "vcf": CaseExporterVcf, "xlsx": CaseExporte
 def export_case(job):
     """Export a ``Case`` object, store result in a new ``ExportFileJobResult``."""
     job.mark_start()
-    timeline = get_backend_api("timeline_backend")
+    timeline = PluginAPI().get_backend_api("timeline_backend")
     if timeline:
         tl_event = timeline.add_event(
             project=job.project,
@@ -983,7 +983,7 @@ def clear_expired_exported_files():
 def export_project_cases(job):
     """Export a ``Case`` object, store result in a new ``ExportProjectCasesFileBgJobResult``."""
     job.mark_start()
-    timeline = get_backend_api("timeline_backend")
+    timeline = PluginAPI().get_backend_api("timeline_backend")
     if timeline:
         tl_event = timeline.add_event(
             project=job.project,

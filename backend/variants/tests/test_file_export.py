@@ -300,7 +300,7 @@ class CaseExporterTest(MehariMockerMixin, AnnonarsMockerMixin, ExportTestBase):
             temp_file.flush()
             workbook = openpyxl.load_workbook(temp_file.name)
             # TODO: also test without commments
-            self.assertEquals(workbook.sheetnames, ["Variants", "Comments", "Metadata"])
+            self.assertEqual(workbook.sheetnames, ["Variants", "Comments", "Metadata"])
             variants_sheet = workbook["Variants"]
             arrs = [[cell.value for cell in row] for row in variants_sheet.rows]
             self._test_tabular(arrs, False, settings.VARFISH_BACKEND_URL_MEHARI, database)
@@ -334,12 +334,12 @@ class CaseExporterTest(MehariMockerMixin, AnnonarsMockerMixin, ExportTestBase):
     #     self._test_export_tsv("ensembl", mock_)
 
     def _test_tabular(self, arrs, has_trailing, mehari_enable, database):
-        self.assertEquals(len(arrs), 4 + int(has_trailing))
+        self.assertEqual(len(arrs), 4 + int(has_trailing))
         # TODO: also test without flags and comments
         if not mehari_enable:
-            self.assertEquals(len(arrs[0]), 68)
+            self.assertEqual(len(arrs[0]), 68)
         else:
-            self.assertEquals(len(arrs[0]), 59)
+            self.assertEqual(len(arrs[0]), 59)
         self.assertSequenceEqual(arrs[0][:3], ["Chromosome", "Position", "Reference bases"])
         self.assertSequenceEqual(
             arrs[0][-5:],
@@ -394,7 +394,7 @@ class CaseExporterTest(MehariMockerMixin, AnnonarsMockerMixin, ExportTestBase):
             )
             if mehari_enable:
                 if database == "refseq":
-                    self.assertEquals(
+                    self.assertEqual(
                         arrs[i + 1][38].replace("\n", "|"),
                         (
                             "NM_058167.2;three_prime_utr_exon_variant;p.(=);c.*60G>A|NM_194315.1;"
@@ -402,7 +402,7 @@ class CaseExporterTest(MehariMockerMixin, AnnonarsMockerMixin, ExportTestBase):
                         ),
                     )
                 else:
-                    self.assertEquals(
+                    self.assertEqual(
                         arrs[i + 1][38].replace("\n", "|"),
                         (
                             "ENST_058167.2;three_prime_utr_exon_variant;p.(=);c.*60G>A|ENST_194315.1;"
@@ -410,8 +410,8 @@ class CaseExporterTest(MehariMockerMixin, AnnonarsMockerMixin, ExportTestBase):
                         ),
                     )
 
-            self.assertEquals(arrs[i + 1][36], "pathogenic")
-            self.assertEquals(arrs[i + 1][37], "criteria provided, single committer")
+            self.assertEqual(arrs[i + 1][36], "pathogenic")
+            self.assertEqual(arrs[i + 1][37], "criteria provided, single committer")
         if has_trailing:
             self.assertSequenceEqual(arrs[4], [""])
 
@@ -426,17 +426,17 @@ class CaseExporterTest(MehariMockerMixin, AnnonarsMockerMixin, ExportTestBase):
         lines = str(unzipped, "utf-8").split("\n")
         header = [line for line in lines if line.startswith("#")]
         content = [line for line in lines if not line.startswith("#")]
-        self.assertEquals(len(header), 31)
-        self.assertEquals(header[0], "##fileformat=VCFv4.2")
-        self.assertEquals(
+        self.assertEqual(len(header), 31)
+        self.assertEqual(header[0], "##fileformat=VCFv4.2")
+        self.assertEqual(
             header[-1],
             "#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\t%s"
             % self.case.pedigree[0]["patient"],
         )
-        self.assertEquals(len(content), 4)
+        self.assertEqual(len(content), 4)
         for i, small_var in enumerate(self.small_vars):
             genotype = small_var.genotype[self.case.pedigree[0]["patient"]]
-            self.assertEquals(
+            self.assertEqual(
                 content[i].split("\t"),
                 list(
                     map(
@@ -457,7 +457,7 @@ class CaseExporterTest(MehariMockerMixin, AnnonarsMockerMixin, ExportTestBase):
                     )
                 ),
             )
-        self.assertEquals(content[3], "")
+        self.assertEqual(content[3], "")
 
     @patch("django.conf.settings.VARFISH_ENABLE_GESTALT_MATCHER", True)
     @patch("django.conf.settings.VARFISH_ENABLE_PEDIA", True)
@@ -543,12 +543,12 @@ class ProjectExportTest(TestCase):
         self._test_tabular(arrs, True)
 
     def _test_tabular(self, arrs, has_trailing):
-        self.assertEquals(len(arrs), 5 + int(has_trailing))
+        self.assertEqual(len(arrs), 5 + int(has_trailing))
         # TODO: also test without flags and comments
         if settings.VARFISH_BACKEND_URL_MEHARI:
-            self.assertEquals(len(arrs[0]), 59)
+            self.assertEqual(len(arrs[0]), 59)
         else:
-            self.assertEquals(len(arrs[0]), 58)
+            self.assertEqual(len(arrs[0]), 58)
         self.assertSequenceEqual(arrs[0][:3], ["Sample", "Chromosome", "Position"])
         self.assertEqual(arrs[0][-1], "sample Alternate allele fraction")
         members = sorted(self.project.get_members())
@@ -596,14 +596,14 @@ class ProjectExportTest(TestCase):
         content = [line for line in lines if not line.startswith("#")]
         member1 = self.case1.pedigree[0]["patient"]
         member2 = self.case2.pedigree[0]["patient"]
-        self.assertEquals(len(header), 31)
-        self.assertEquals(header[0], "##fileformat=VCFv4.2")
-        self.assertEquals(
+        self.assertEqual(len(header), 31)
+        self.assertEqual(header[0], "##fileformat=VCFv4.2")
+        self.assertEqual(
             header[-1],
             "#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\t%s\t%s" % (member1, member2),
         )
-        self.assertEquals(len(content), 4)
-        self.assertEquals(
+        self.assertEqual(len(content), 4)
+        self.assertEqual(
             content[0].split("\t"),
             [
                 self.small_vars1[0].chromosome,
@@ -631,7 +631,7 @@ class ProjectExportTest(TestCase):
                 ),
             ],
         )
-        self.assertEquals(
+        self.assertEqual(
             content[1].split("\t"),
             [
                 self.small_vars1[1].chromosome,
@@ -653,7 +653,7 @@ class ProjectExportTest(TestCase):
                 "./.:.:.:.",
             ],
         )
-        self.assertEquals(
+        self.assertEqual(
             content[2].split("\t"),
             [
                 self.small_vars1[2].chromosome,
@@ -675,7 +675,7 @@ class ProjectExportTest(TestCase):
                 "./.:.:.:.",
             ],
         )
-        self.assertEquals(content[3], "")
+        self.assertEqual(content[3], "")
 
     @patch("django.conf.settings.VARFISH_BACKEND_URL_MEHARI", None)
     @patch("django.conf.settings.VARFISH_BACKEND_URL_ANNONARS", None)
@@ -687,7 +687,7 @@ class ProjectExportTest(TestCase):
             temp_file.flush()
             workbook = openpyxl.load_workbook(temp_file.name)
             # TODO: also test without commments
-            self.assertEquals(workbook.sheetnames, ["Variants", "Comments", "Metadata"])
+            self.assertEqual(workbook.sheetnames, ["Variants", "Comments", "Metadata"])
             variants_sheet = workbook["Variants"]
             arrs = [[cell.value for cell in row] for row in variants_sheet.rows]
             self._test_tabular(arrs, False)
@@ -777,12 +777,12 @@ class CohortExporterTest(TestCohortBase):
     @patch("django.conf.settings.VARFISH_BACKEND_URL_MEHARI", None)
     @patch("django.conf.settings.VARFISH_BACKEND_URL_ANNONARS", None)
     def _test_tabular(self, arrs, ref, has_trailing, smallvars):
-        self.assertEquals(len(arrs), ref + int(has_trailing))
+        self.assertEqual(len(arrs), ref + int(has_trailing))
         # TODO: also test without flags and comments
         if settings.VARFISH_BACKEND_URL_MEHARI:
-            self.assertEquals(len(arrs[0]), 59)
+            self.assertEqual(len(arrs[0]), 59)
         else:
-            self.assertEquals(len(arrs[0]), 58)
+            self.assertEqual(len(arrs[0]), 58)
         self.assertSequenceEqual(arrs[0][:3], ["Sample", "Chromosome", "Position"])
         self.assertEqual(arrs[0][-1], "sample Alternate allele fraction")
         for i, small_var in enumerate(sorted(smallvars, key=lambda x: (x.chromosome_no, x.start))):
@@ -819,13 +819,13 @@ class CohortExporterTest(TestCohortBase):
         header = [line for line in lines if line.startswith("#")]
         content = [line for line in lines if not line.startswith("#")]
         members = cohort.get_members(user)
-        self.assertEquals(len(header), 31)
-        self.assertEquals(header[0], "##fileformat=VCFv4.2")
-        self.assertEquals(
+        self.assertEqual(len(header), 31)
+        self.assertEqual(header[0], "##fileformat=VCFv4.2")
+        self.assertEqual(
             header[-1],
             "#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\t%s" % "\t".join(members),
         )
-        self.assertEquals(len(content), ref)
+        self.assertEqual(len(content), ref)
         vcf_vars = {}
         for i in smallvars:
             vcf_vars[
@@ -857,7 +857,7 @@ class CohortExporterTest(TestCohortBase):
             ]
         for i, var in enumerate(sorted(vcf_vars, key=lambda x: (x[0], int(x[2])))):
             self.assertEqual(content[i].split("\t"), list(var[1:]) + vcf_vars[var])
-        self.assertEquals(content[ref - 1], "")
+        self.assertEqual(content[ref - 1], "")
 
     @patch("django.conf.settings.VARFISH_BACKEND_URL_MEHARI", None)
     @patch("django.conf.settings.VARFISH_BACKEND_URL_ANNONARS", None)
@@ -944,7 +944,7 @@ class CohortExporterTest(TestCohortBase):
             temp_file.flush()
             workbook = openpyxl.load_workbook(temp_file.name)
             # TODO: also test without commments
-            self.assertEquals(workbook.sheetnames, ["Variants", "Comments", "Metadata"])
+            self.assertEqual(workbook.sheetnames, ["Variants", "Comments", "Metadata"])
             variants_sheet = workbook["Variants"]
             arrs = [[cell.value for cell in row] for row in variants_sheet.rows]
             self._test_tabular(
@@ -971,7 +971,7 @@ class CohortExporterTest(TestCohortBase):
             temp_file.flush()
             workbook = openpyxl.load_workbook(temp_file.name)
             # TODO: also test without commments
-            self.assertEquals(workbook.sheetnames, ["Variants", "Comments", "Metadata"])
+            self.assertEqual(workbook.sheetnames, ["Variants", "Comments", "Metadata"])
             variants_sheet = workbook["Variants"]
             arrs = [[cell.value for cell in row] for row in variants_sheet.rows]
             self._test_tabular(
@@ -995,7 +995,7 @@ class CohortExporterTest(TestCohortBase):
             temp_file.flush()
             workbook = openpyxl.load_workbook(temp_file.name)
             # TODO: also test without commments
-            self.assertEquals(workbook.sheetnames, ["Variants", "Comments", "Metadata"])
+            self.assertEqual(workbook.sheetnames, ["Variants", "Comments", "Metadata"])
             variants_sheet = workbook["Variants"]
             arrs = [[cell.value for cell in row] for row in variants_sheet.rows]
             self._test_tabular(
@@ -1019,7 +1019,7 @@ class CohortExporterTest(TestCohortBase):
             temp_file.flush()
             workbook = openpyxl.load_workbook(temp_file.name)
             # TODO: also test without commments
-            self.assertEquals(workbook.sheetnames, ["Variants", "Comments", "Metadata"])
+            self.assertEqual(workbook.sheetnames, ["Variants", "Comments", "Metadata"])
             variants_sheet = workbook["Variants"]
             arrs = [[cell.value for cell in row] for row in variants_sheet.rows]
             self._test_tabular(
@@ -1050,9 +1050,9 @@ class ExportCaseTest(ExportTestBase):
         file_export.export_case(self.export_job)
         # Check immediate result
         self.assertIsNotNone(self.export_job.export_result)
-        self.assertEquals(self.export_job.export_result.payload, _fake_generate(self))
+        self.assertEqual(self.export_job.export_result.payload, _fake_generate(self))
         # Check side effects
-        self.assertEquals(TimelineEvent.objects.count(), 1)
+        self.assertEqual(TimelineEvent.objects.count(), 1)
 
     @patch.object(file_export.CaseExporterTsv, "generate", new=_fake_generate, create=True)
     def test_export_tsv(self):
@@ -1074,14 +1074,14 @@ class ClearExpiredExportedFilesTest(ExportTestBase):
         file_export.ExportFileJobResult.objects.create(
             job=self.export_job, expiry_time=timezone.now() - timedelta(days=1)
         )
-        self.assertEquals(file_export.ExportFileJobResult.objects.count(), 1)
+        self.assertEqual(file_export.ExportFileJobResult.objects.count(), 1)
         file_export.clear_expired_exported_files()
-        self.assertEquals(file_export.ExportFileJobResult.objects.count(), 0)
+        self.assertEqual(file_export.ExportFileJobResult.objects.count(), 0)
 
     def testWithNonExpired(self):
         file_export.ExportFileJobResult.objects.create(
             job=self.export_job, expiry_time=timezone.now() + timedelta(days=1)
         )
-        self.assertEquals(file_export.ExportFileJobResult.objects.count(), 1)
+        self.assertEqual(file_export.ExportFileJobResult.objects.count(), 1)
         file_export.clear_expired_exported_files()
-        self.assertEquals(file_export.ExportFileJobResult.objects.count(), 1)
+        self.assertEqual(file_export.ExportFileJobResult.objects.count(), 1)

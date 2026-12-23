@@ -60,6 +60,8 @@ if [[ "$1" == wsgi ]]; then
   cd $APP_DIR
 
   >&2 echo "VARFISH MIGRATIONS BEGIN"
+  # Databases migrated with django-sodar-core 1.0.6 need this before migrating (#2878).
+  python manage.py repair_tokens_migration_history
   python manage.py migrate
   >&2 echo "VARFISH MIGRATIONS END"
 

@@ -64,7 +64,7 @@ class IndexViewTest(TestViewsBase):
             response = self.client.get(reverse("genepanels:index"))
         self.assertEqual(response.status_code, 200)
         self.assertIsNotNone(response.context["object_list"])
-        self.assertEquals(response.context["show_retired"], False)
+        self.assertEqual(response.context["show_retired"], False)
 
 
 class GenePanelCategoryListView(TestViewsBase):
@@ -78,14 +78,14 @@ class GenePanelCategoryListView(TestViewsBase):
             response = self.client.get(reverse("genepanels:category-list"))
         self.assertEqual(response.status_code, 200)
         self.assertIsNotNone(response.context["object_list"])
-        self.assertEquals(response.context["show_retired"], False)
+        self.assertEqual(response.context["show_retired"], False)
 
     def test_render_show_retired(self):
         with self.login(self.superuser):
             response = self.client.get(reverse("genepanels:category-list"), {"show_retired": "1"})
         self.assertEqual(response.status_code, 200)
         self.assertIsNotNone(response.context["object_list"])
-        self.assertEquals(response.context["show_retired"], True)
+        self.assertEqual(response.context["show_retired"], True)
 
 
 class GenePanelCategoryCreateView(TestViewsBase):

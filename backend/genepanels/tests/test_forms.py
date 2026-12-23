@@ -290,4 +290,4 @@ class TestGenePanelForm(AnnonarsMockerMixin, TestCase):
         self.assertFalse(form.is_valid())
         with self.assertRaises(ValueError):
             form.save()
-        self.assertEquals(form.errors, {"genes": ["NONEXISTENT"]})
+        self.assertEqual(form.errors, {"genes": ["NONEXISTENT"]})

@@ -25,7 +25,7 @@ class ClinvarQuery(QueryTestBase):
     def test_clinvar_query(self):
         created, query = self.create(ClinvarFactory)
         obj = self.run_get_query(Clinvar, query)
-        self.assertEquals(obj.start, created.start)
+        self.assertEqual(obj.start, created.start)
 
     def test_clinvar_query_fail(self):
         created, query = self.create(ClinvarFactory)

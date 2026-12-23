@@ -1,5 +1,5 @@
 from django.urls import reverse
-from projectroles.tests.test_permissions import ProjectPermissionTestBase
+from projectroles.tests.base import ProjectPermissionTestBase
 
 from beaconsite.tests.factories import ConsortiumFactory, SiteFactory
 

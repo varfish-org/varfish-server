@@ -10,7 +10,7 @@ from bgjobs.models import BackgroundJob
 from django.contrib.auth import get_user_model
 from django.db import transaction
 from django.utils import timezone
-from projectroles.plugins import get_backend_api
+from projectroles.plugins import PluginAPI
 from sqlalchemy import and_
 
 from ext_gestaltmatcher.models import (
@@ -91,7 +91,7 @@ def run_query_bg_job(pk):
     query_model.query_state = SmallVariantQuery.QueryState.RUNNING
     query_model.save()
 
-    timeline = get_backend_api("timeline_backend")
+    timeline = PluginAPI().get_backend_api("timeline_backend")
     tl_event = None
 
     if timeline:

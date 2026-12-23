@@ -6,7 +6,7 @@ import time
 from django.contrib import auth
 from django.urls import reverse
 from projectroles.models import SODAR_CONSTANTS
-import projectroles.tests.test_ui
+from projectroles.tests.base import ProjectUITestBase
 from selenium.common.exceptions import NoSuchElementException, StaleElementReferenceException
 from selenium.webdriver.support import expected_conditions as ec
 
@@ -161,7 +161,7 @@ class LiveUserMixin:
         return user
 
 
-class UITestBase(projectroles.tests.test_ui.UITestBase):
+class UITestBase(ProjectUITestBase):
     """Base class for UI tests"""
 
     def compile_url_and_login(self, kwargs={}):

@@ -1,4 +1,4 @@
-from projectroles.tests.test_permissions_api import ProjectAPIPermissionTestBase
+from projectroles.tests.base import ProjectAPIPermissionTestBase
 
 from varfish.api_utils import VARFISH_API_DEFAULT_VERSION, VARFISH_API_MEDIA_TYPE
 

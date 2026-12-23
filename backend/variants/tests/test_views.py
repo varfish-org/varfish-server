@@ -241,7 +241,7 @@ class TestFilterJobResubmitView(ViewTestBase):
 #     #     project = self.project1
 #     #     cohort = self._create_cohort_all_possible_cases(user, project)
 #     #     with self.login(user):
-#     #         self.assertEquals(ExportProjectCasesFileBgJob.objects.count(), 0)
+#     #         self.assertEqual(ExportProjectCasesFileBgJob.objects.count(), 0)
 #     #         response = self.client.post(
 #     #             reverse(
 #     #                 "variants:project-cases-filter-cohort",
@@ -253,7 +253,7 @@ class TestFilterJobResubmitView(ViewTestBase):
 #     #                 )
 #     #             ),
 #     #         )
-#     #         self.assertEquals(ExportProjectCasesFileBgJob.objects.count(), 1)
+#     #         self.assertEqual(ExportProjectCasesFileBgJob.objects.count(), 1)
 #     #         created_job = ExportProjectCasesFileBgJob.objects.first()
 #     #         self.assertRedirects(
 #     #             response,
@@ -272,7 +272,7 @@ class TestFilterJobResubmitView(ViewTestBase):
 #     #     project = self.project2
 #     #     cohort = self._create_cohort_all_possible_cases(user, project)
 #     #     with self.login(user):
-#     #         self.assertEquals(ExportProjectCasesFileBgJob.objects.count(), 0)
+#     #         self.assertEqual(ExportProjectCasesFileBgJob.objects.count(), 0)
 #     #         response = self.client.post(
 #     #             reverse(
 #     #                 "variants:project-cases-filter-cohort",
@@ -284,7 +284,7 @@ class TestFilterJobResubmitView(ViewTestBase):
 #     #                 )
 #     #             ),
 #     #         )
-#     #         self.assertEquals(ExportProjectCasesFileBgJob.objects.count(), 1)
+#     #         self.assertEqual(ExportProjectCasesFileBgJob.objects.count(), 1)
 #     #         created_job = ExportProjectCasesFileBgJob.objects.first()
 #     #         self.assertRedirects(
 #     #             response,
@@ -303,7 +303,7 @@ class TestFilterJobResubmitView(ViewTestBase):
 #     #     project = self.project2
 #     #     cohort = self._create_cohort_all_possible_cases(self.contributor, project)
 #     #     with self.login(user):
-#     #         self.assertEquals(ExportProjectCasesFileBgJob.objects.count(), 0)
+#     #         self.assertEqual(ExportProjectCasesFileBgJob.objects.count(), 0)
 #     #         response = self.client.post(
 #     #             reverse(
 #     #                 "variants:project-cases-filter-cohort",
@@ -315,7 +315,7 @@ class TestFilterJobResubmitView(ViewTestBase):
 #     #                 )
 #     #             ),
 #     #         )
-#     #         self.assertEquals(ExportProjectCasesFileBgJob.objects.count(), 1)
+#     #         self.assertEqual(ExportProjectCasesFileBgJob.objects.count(), 1)
 #     #         created_job = ExportProjectCasesFileBgJob.objects.first()
 #     #         self.assertRedirects(
 #     #             response,
@@ -334,7 +334,7 @@ class TestFilterJobResubmitView(ViewTestBase):
 #     #     project = self.project2
 #     #     cohort = self._create_cohort_all_possible_cases(self.superuser, project)
 #     #     with self.login(user):
-#     #         self.assertEquals(ExportProjectCasesFileBgJob.objects.count(), 0)
+#     #         self.assertEqual(ExportProjectCasesFileBgJob.objects.count(), 0)
 #     #         response = self.client.post(
 #     #             reverse(
 #     #                 "variants:project-cases-filter-cohort",
@@ -346,7 +346,7 @@ class TestFilterJobResubmitView(ViewTestBase):
 #     #                 )
 #     #             ),
 #     #         )
-#     #         self.assertEquals(ExportProjectCasesFileBgJob.objects.count(), 1)
+#     #         self.assertEqual(ExportProjectCasesFileBgJob.objects.count(), 1)
 #     #         created_job = ExportProjectCasesFileBgJob.objects.first()
 #     #         self.assertRedirects(
 #     #             response,
@@ -476,7 +476,7 @@ class TestExportFileJobResubmitView(ViewTestBase):
     def test_resubmission(self):
         """Test if file resubmission works."""
         with self.login(self.superuser):
-            self.assertEquals(ExportFileBgJob.objects.count(), 1)
+            self.assertEqual(ExportFileBgJob.objects.count(), 1)
             response = self.client.post(
                 reverse(
                     "variants:export-job-resubmit",
@@ -484,7 +484,7 @@ class TestExportFileJobResubmitView(ViewTestBase):
                 ),
                 {"file_type": "xlsx"},
             )
-            self.assertEquals(ExportFileBgJob.objects.count(), 2)
+            self.assertEqual(ExportFileBgJob.objects.count(), 2)
             # Take first job as they are ordered descending by date
             created_job = ExportFileBgJob.objects.first()
             self.assertRedirects(
@@ -507,7 +507,7 @@ class TestExportFileJobResubmitView(ViewTestBase):
                     kwargs={"project": self.bgjob.project.sodar_uuid, "job": self.bgjob.sodar_uuid},
                 )
             )
-            self.assertEquals(response.status_code, 200)
+            self.assertEqual(response.status_code, 200)
 
 
 class TestExportFileJobDownloadView(ViewTestBase):
@@ -565,7 +565,7 @@ class TestExportProjectCasesFileJobResubmitView(ViewTestBase):
     def test_resubmission(self):
         """Test if file resubmission works."""
         with self.login(self.superuser):
-            self.assertEquals(ExportProjectCasesFileBgJob.objects.count(), 1)
+            self.assertEqual(ExportProjectCasesFileBgJob.objects.count(), 1)
             response = self.client.post(
                 reverse(
                     "variants:project-cases-export-job-resubmit",
@@ -573,7 +573,7 @@ class TestExportProjectCasesFileJobResubmitView(ViewTestBase):
                 ),
                 {"file_type": "xlsx"},
             )
-            self.assertEquals(ExportProjectCasesFileBgJob.objects.count(), 2)
+            self.assertEqual(ExportProjectCasesFileBgJob.objects.count(), 2)
             created_job = ExportProjectCasesFileBgJob.objects.first()
             self.assertRedirects(
                 response,
@@ -595,7 +595,7 @@ class TestExportProjectCasesFileJobResubmitView(ViewTestBase):
                     kwargs={"project": self.bgjob.project.sodar_uuid, "job": self.bgjob.sodar_uuid},
                 )
             )
-            self.assertEquals(response.status_code, 200)
+            self.assertEqual(response.status_code, 200)
 
 
 class TestExportProjectCasesFileJobDownloadView(ViewTestBase):

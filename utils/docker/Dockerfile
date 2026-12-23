@@ -71,7 +71,7 @@ RUN apt-get update && \
     apt-get install -y curl ldap-utils libldap2-dev libsasl2-dev \
         postgresql-client-14 libpq-dev
 ENV PATH="/usr/lib/postgresql/14/bin:$PATH"
-# Install Python 3.11 using pyenv
+# Install Python 3.12 using pyenv
 RUN apt-get install -y \
         git \
         wget \
@@ -93,9 +93,9 @@ RUN mkdir -p /opt && \
     git clone https://github.com/yyuu/pyenv.git /opt/pyenv
 ENV PYENV_ROOT /opt/pyenv
 ENV PATH $PYENV_ROOT/shims:$PYENV_ROOT/bin:$PATH
-RUN pyenv install 3.11.14 && \
-    pyenv global 3.11.14 && \
-    pyenv local 3.11.14 && \
+RUN pyenv install 3.12.16 && \
+    pyenv global 3.12.16 && \
+    pyenv local 3.12.16 && \
     pyenv rehash && \
     set -x && \
     which python && \

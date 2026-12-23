@@ -38,6 +38,25 @@ django-sodar-core, which VarFish is based on, has dropped kiosk mode as well.
 Remove any ``VARFISH_KIOSK_*`` variables from your environment.
 The database migration drops the tables of the kiosk background jobs; existing background job entries of these types remain in the job list.
 
+**API tokens must be re-created.**
+VarFish now uses django-sodar-core 1.5 with django-rest-knox 5.
+All existing API tokens stop working, and the database migration deletes them.
+Ask your users to create new tokens in the user menu after the upgrade, and to update any scripts or tools (such as ``varfish-cli``) that use the old ones.
+
+**Migration history repair.**
+Databases migrated with earlier VarFish versions need a one-off repair of their migration history before ``manage.py migrate`` can run.
+The Docker image does this automatically on start.
+If you do not use the Docker image, run ``python manage.py repair_tokens_migration_history`` once before ``python manage.py migrate``.
+The command does nothing on databases that do not need the repair.
+
+**Python, Django and dependencies.**
+VarFish now requires Python 3.12 and runs on Django 5.2.
+This only affects you if you do not use the Docker image.
+
+**Optional login lockout.**
+django-axes is now installed and can lock accounts after repeated failed logins.
+It is off by default; set ``AXES_ENABLED=1`` to enable it and see the `django-axes documentation <https://django-axes.readthedocs.io/>`__ for the ``AXES_*`` settings.
+
 ----------------
 v1.2.* to v2.*.*
 ----------------

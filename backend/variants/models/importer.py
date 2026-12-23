@@ -10,7 +10,7 @@ from django.db import models, transaction
 from django.urls import reverse
 from django.utils import timezone
 from projectroles.models import Project
-from projectroles.plugins import get_backend_api
+from projectroles.plugins import PluginAPI
 from sqlalchemy import and_
 
 from importer.management.helpers import open_file, tsv_reader
@@ -280,7 +280,7 @@ class VariantImporter(VariantImporterBase):
 
 
 def run_import_variants_bg_job(pk):
-    timeline = get_backend_api("timeline_backend")
+    timeline = PluginAPI().get_backend_api("timeline_backend")
     import_job = ImportVariantsBgJob.objects.get(pk=pk)
     started = timezone.now()
     with import_job.marks():

@@ -9,7 +9,7 @@ import attr
 from bgjobs.models import LOG_LEVEL_ERROR, LOG_LEVEL_WARNING
 from django.db import transaction
 from projectroles.models import RemoteSite
-from projectroles.plugins import get_backend_api
+from projectroles.plugins import PluginAPI
 import requests
 
 from variants.models import CaseAwareProject, SyncCaseResultMessage
@@ -214,7 +214,7 @@ def fetch_remote_pedigree(source, project, add_log_entry=_nolog):
 def execute_sync_case_list_job(job):
     """Synchronise cases within a project with the upstream SODAR site."""
     job.mark_start()
-    timeline = get_backend_api("timeline_backend")
+    timeline = PluginAPI().get_backend_api("timeline_backend")
     if timeline:
         tl_event = timeline.add_event(
             project=job.project,
