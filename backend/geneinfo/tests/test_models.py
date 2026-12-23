@@ -12,7 +12,7 @@ class TestGeneinfoQuery(QueryTestBase):
     def test_hgnc_query_refseq(self):
         created = HgncFactory.create()
         obj = self.run_get_query(Hgnc, {"entrez_id": created.entrez_id})
-        self.assertEquals(obj.symbol, created.symbol)
+        self.assertEqual(obj.symbol, created.symbol)
 
     def test_hgnc_query_refseq_fail(self):
         created = HgncFactory.create()
@@ -21,7 +21,7 @@ class TestGeneinfoQuery(QueryTestBase):
     def test_hgnc_query_ensembl(self):
         created = HgncFactory.create()
         obj = self.run_get_query(Hgnc, {"ensembl_gene_id": created.ensembl_gene_id})
-        self.assertEquals(obj.symbol, created.symbol)
+        self.assertEqual(obj.symbol, created.symbol)
 
     def test_hgnc_query_ensembl_fail(self):
         created = HgncFactory.create()

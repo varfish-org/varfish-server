@@ -26,8 +26,8 @@ class TestCreateSvQueryBgJob(StructuralVariantQueryTestBase):
         self.svquery = SvQueryFactory(user=self.user, case=self.case, query_settings={})
 
     def test_run(self):
-        self.assertEquals(FilterSvBgJob.objects.count(), 0)
-        self.assertEquals(BackgroundJob.objects.count(), 0)
+        self.assertEqual(FilterSvBgJob.objects.count(), 0)
+        self.assertEqual(BackgroundJob.objects.count(), 0)
         self.assertEqual(SvQuery.objects.count(), 1)
 
         filter_sv_bg_job = create_sv_query_bg_job(
@@ -35,10 +35,10 @@ class TestCreateSvQueryBgJob(StructuralVariantQueryTestBase):
         )
 
         self.assertIsNotNone(filter_sv_bg_job)
-        self.assertEquals(filter_sv_bg_job.svquery.id, self.svquery.id)
+        self.assertEqual(filter_sv_bg_job.svquery.id, self.svquery.id)
 
-        self.assertEquals(FilterSvBgJob.objects.count(), 1)
-        self.assertEquals(BackgroundJob.objects.count(), 1)
+        self.assertEqual(FilterSvBgJob.objects.count(), 1)
+        self.assertEqual(BackgroundJob.objects.count(), 1)
         self.assertEqual(SvQuery.objects.count(), 1)
 
 

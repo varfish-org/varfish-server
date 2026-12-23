@@ -4,7 +4,7 @@ from itertools import chain
 
 from django.db import transaction
 import numpy as np
-from projectroles.plugins import get_backend_api
+from projectroles.plugins import PluginAPI
 
 from var_stats_qc.qc import compute_het_hom_chrx, compute_relatedness, compute_relatedness_many
 
@@ -208,7 +208,7 @@ def rebuild_case_variant_stats(engine, variant_set, logger=lambda _: None):
 
 
 def rebuild_project_variant_stats(engine, project, user, logger=lambda _: None):
-    timeline = get_backend_api("timeline_backend")
+    timeline = PluginAPI().get_backend_api("timeline_backend")
     if timeline:
         tl_event = timeline.add_event(
             project=project,

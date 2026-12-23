@@ -4,7 +4,7 @@ import json
 
 from django.conf import settings
 from django.db import transaction
-from projectroles.plugins import get_backend_api
+from projectroles.plugins import PluginAPI
 
 from variants.forms import PATHO_SCORES_MAPPING
 from variants.helpers import get_engine
@@ -237,7 +237,7 @@ def case_filter(job):
     """Execute query for a single case and store the results."""
     job.mark_start()
 
-    timeline = get_backend_api("timeline_backend")
+    timeline = PluginAPI().get_backend_api("timeline_backend")
     tl_event = None
 
     if timeline:
@@ -273,7 +273,7 @@ def project_cases_filter(job):
 
     job.mark_start()
 
-    timeline = get_backend_api("timeline_backend")
+    timeline = PluginAPI().get_backend_api("timeline_backend")
     tl_event = None
 
     if timeline:

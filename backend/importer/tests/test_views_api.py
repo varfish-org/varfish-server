@@ -86,7 +86,7 @@ class TestCaseImportInfoApiViews(ApiViewTestBase):
                 entry.pop("date_created")  # complex; not worth testing
                 entry.pop("date_modified")  # the same
                 response_content.append(entry)
-            self.assertEquals(response_content, expected)
+            self.assertEqual(response_content, expected)
 
     def test_create(self):
         obj = CaseImportInfoFactory(project=self.project)
@@ -112,7 +112,7 @@ class TestCaseImportInfoApiViews(ApiViewTestBase):
             obj_uuid = response.data.pop("sodar_uuid")
             response.data.pop("date_created")  # complex; not worth testing
             response.data.pop("date_modified")  # the same
-            self.assertEquals(response.data, expected)
+            self.assertEqual(response.data, expected)
             self.assertIsNotNone(CaseImportInfo.objects.get(sodar_uuid=obj_uuid))
 
     def test_retrieve(self):
@@ -242,7 +242,7 @@ class TestVariantSetImportInfoApiViews(ApiViewTestBase):
                 entry.pop("date_created")  # complex; not worth testing
                 entry.pop("date_modified")  # the same
                 response_content.append(entry)
-            self.assertEquals(flatten_via_json(response_content), flatten_via_json(expected))
+            self.assertEqual(flatten_via_json(response_content), flatten_via_json(expected))
 
     def test_create(self):
         obj = VariantSetImportInfoFactory(
@@ -381,7 +381,7 @@ class TestBamQcFileApiViews(ApiViewTestBase):
                 entry.pop("date_created")  # complex; not worth testing
                 entry.pop("date_modified")  # the same
                 response_content.append(entry)
-            self.assertEquals(flatten_via_json(response_content), flatten_via_json(expected))
+            self.assertEqual(flatten_via_json(response_content), flatten_via_json(expected))
 
     def test_create(self):
         obj = BamQcFileFactory(
@@ -485,7 +485,7 @@ class TestGenotypeFileApiViews(ApiViewTestBase):
                 entry.pop("date_created")  # complex; not worth testing
                 entry.pop("date_modified")  # the same
                 response_content.append(entry)
-            self.assertEquals(response_content, expected)
+            self.assertEqual(response_content, expected)
 
     def test_create(self):
         obj = GenotypeFileFactory(
@@ -515,7 +515,7 @@ class TestGenotypeFileApiViews(ApiViewTestBase):
             obj_uuid = response.data.pop("sodar_uuid")
             response.data.pop("date_created")  # complex; not worth testing
             response.data.pop("date_modified")  # the same
-            self.assertEquals(response.data, expected)
+            self.assertEqual(response.data, expected)
             self.assertIsNotNone(GenotypeFile.objects.get(sodar_uuid=obj_uuid))
 
     def test_retrieve(self):

@@ -7,7 +7,7 @@ from django.middleware.csrf import get_token
 from drf_spectacular.utils import OpenApiParameter, extend_schema, extend_schema_view
 from modelcluster.queryset import FakeQuerySet
 from projectroles.app_settings import AppSettingAPI
-from projectroles.models import Project
+from projectroles.models import PROJECT_TYPE_PROJECT, Project
 from projectroles.views_api import SODARAPIBaseProjectMixin, SODARAPIProjectPermission
 from rest_framework.generics import (
     ListAPIView,
@@ -559,7 +559,7 @@ class InhouseDbStatsApiView(RetrieveAPIView):
 
         # Get all cases, excluding those marked to be excluded from inhouse DB
         excluded_project_ids = []
-        for project in Project.objects.all():
+        for project in Project.objects.filter(type=PROJECT_TYPE_PROJECT):
             if setting_api.get("variants", "exclude_from_inhouse_db", project=project):
                 excluded_project_ids.append(project.id)
 

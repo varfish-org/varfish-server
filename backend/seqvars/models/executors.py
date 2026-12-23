@@ -312,7 +312,7 @@ class InhouseDbBuildBackgroundJobExecutor:
         """
         bucket = settings.VARFISH_CASE_IMPORT_INTERNAL_STORAGE.bucket
         paths = []
-        for case in Case.objects.filter(case_version=2).prefetch_related("project").iterator():
+        for case in Case.objects.filter(case_version=2).select_related("project").iterator():
             if not get_app_setting("variants", "exclude_from_inhouse_db", project=case.project):
                 seqvars_file = PedigreeInternalFile.objects.filter(
                     case=case,

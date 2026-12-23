@@ -40,7 +40,7 @@ class TestEnrichmentKitApiView(ApiViewTestBase):
             }
         ]
         actual = [dict(**x) for x in response.data]
-        self.assertEquals(actual, expected)
+        self.assertEqual(actual, expected)
 
     def test_create(self):
         post_data = {
@@ -166,7 +166,7 @@ class TestTargetBedFileApiView(ApiViewTestBase):
             }
         ]
         actual = [dict(**x) for x in response.data]
-        self.assertEquals(actual, expected)
+        self.assertEqual(actual, expected)
 
     def test_create(self):
         post_data = {

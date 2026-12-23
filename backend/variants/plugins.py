@@ -4,7 +4,7 @@ from bgjobs.plugins import BackgroundJobsPluginPoint
 from django.utils.functional import lazy
 from djangoplugins.point import PluginPoint
 from projectroles.constants import get_sodar_constants
-from projectroles.plugins import PluginObjectLink, ProjectAppPluginPoint
+from projectroles.plugins import PluginAppSettingDef, PluginObjectLink, ProjectAppPluginPoint
 
 from svs.query_presets import INHOUSE_CARRIER_THRESHOLDS_DEFAULT
 from variants.models import (
@@ -77,119 +77,130 @@ class ProjectAppPlugin(ProjectAppPluginPoint):
     plugin_ordering = 10
 
     #: The user settings for this app.
-    app_settings = {
-        "umd_predictor_api_token": {
-            "scope": SODAR_CONSTANTS["APP_SETTING_SCOPE_USER"],
-            "type": "STRING",  # STRING/INTEGER/BOOLEAN
-            "default": "",
-            "label": "UMD Predictor API Token",
-            "placeholder": "paste your API token here",
-            "description": (
+    app_settings = [
+        PluginAppSettingDef(
+            name="umd_predictor_api_token",
+            scope=SODAR_CONSTANTS["APP_SETTING_SCOPE_USER"],
+            type="STRING",  # STRING/INTEGER/BOOLEAN
+            default="",
+            label="UMD Predictor API Token",
+            placeholder="paste your API token here",
+            description=(
                 "In order to use the UMD score, you will need to create an account in the UMD Predictor site. "
                 "Afterwards, you can obtain your token from your account settings page."
             ),
-        },
-        "ga4gh_beacon_network_widget_enabled": {
-            "scope": SODAR_CONSTANTS["APP_SETTING_SCOPE_USER"],
-            "type": "BOOLEAN",  # STRING/INTEGER/BOOLEAN
-            "default": False,
-            "label": "GA4GH Beacon Network Widget",
-            "description": (
+        ),
+        PluginAppSettingDef(
+            name="ga4gh_beacon_network_widget_enabled",
+            scope=SODAR_CONSTANTS["APP_SETTING_SCOPE_USER"],
+            type="BOOLEAN",  # STRING/INTEGER/BOOLEAN
+            default=False,
+            label="GA4GH Beacon Network Widget",
+            description=(
                 "Enable GA4GH beacon widget. Please note that your variant query will currently be "
                 "sent to all beacons on the network."
             ),
-        },
-        "latest_version_seen_changelog": {
-            "scope": SODAR_CONSTANTS["APP_SETTING_SCOPE_USER"],
-            "type": "STRING",
-            "default": "",
-            "label": "Changelog seen in version",
-        },
-        "user_defined_tags": {
-            "scope": SODAR_CONSTANTS["APP_SETTING_SCOPE_PROJECT"],
-            "type": "STRING",
-            "default": "",
-            "label": "User defined tags to attach to cases",
-            "description": (
+        ),
+        PluginAppSettingDef(
+            name="latest_version_seen_changelog",
+            scope=SODAR_CONSTANTS["APP_SETTING_SCOPE_USER"],
+            type="STRING",
+            default="",
+            label="Changelog seen in version",
+        ),
+        PluginAppSettingDef(
+            name="user_defined_tags",
+            scope=SODAR_CONSTANTS["APP_SETTING_SCOPE_PROJECT"],
+            type="STRING",
+            default="",
+            label="User defined tags to attach to cases",
+            description=(
                 "Define tags to attach to a case. Deleted tags will stay attached to "
                 "the case until the tags in the case are updated. To add a tag, take away "
                 "the focus of the input field or hit <kbd>Enter</kbd>. <kbd>;</kbd> is "
                 "the separator and will separate after the tag is entered."
             ),
-        },
-        "disable_pedigree_sex_check": {
-            "scope": SODAR_CONSTANTS["APP_SETTING_SCOPE_PROJECT"],
-            "type": "BOOLEAN",
-            "default": False,
-            "label": "Disable pedigree sex check",
-            "description": (
+        ),
+        PluginAppSettingDef(
+            name="disable_pedigree_sex_check",
+            scope=SODAR_CONSTANTS["APP_SETTING_SCOPE_PROJECT"],
+            type="BOOLEAN",
+            default=False,
+            label="Disable pedigree sex check",
+            description=(
                 "Disable sex check in pedigree. This way, no warning will be displayed when the "
                 "reported sex in the pedigree doesn't match the molecular sex signature. "
                 "Use this if the sex is unknown."
             ),
-        },
-        "exclude_from_inhouse_db": {
-            "scope": SODAR_CONSTANTS["APP_SETTING_SCOPE_PROJECT"],
-            "type": "BOOLEAN",
-            "default": False,
-            "label": "Exclude from in-house database",
-            "description": (
+        ),
+        PluginAppSettingDef(
+            name="exclude_from_inhouse_db",
+            scope=SODAR_CONSTANTS["APP_SETTING_SCOPE_PROJECT"],
+            type="BOOLEAN",
+            default=False,
+            label="Exclude from in-house database",
+            description=(
                 "Exclude project's cases from in-house database.  This is intended to be used for cases containing "
                 "training data that may exist with multiple copies and thus introduce artifacts in the in-house "
                 "database (such as no variant of a case showing up because being in the in-house database many times)."
             ),
-        },
-        "ts_tv_valid_range": {
-            "scope": SODAR_CONSTANTS["APP_SETTING_SCOPE_PROJECT"],
-            "type": "STRING",
-            "default": "2.0-2.9",
-            "label": "Ts/Tv valid range",
-            "description": (
+        ),
+        PluginAppSettingDef(
+            name="ts_tv_valid_range",
+            scope=SODAR_CONSTANTS["APP_SETTING_SCOPE_PROJECT"],
+            type="STRING",
+            default="2.0-2.9",
+            label="Ts/Tv valid range",
+            description=(
                 "Variants with a Ts/Tv ratio outside this range will be highlighted as a warning. "
                 "The recommended value is <code>2.0-2.9</code>"
             ),
-        },
-        "sv_inhouse_carriers_strict_37": {
-            "scope": SODAR_CONSTANTS["APP_SETTING_SCOPE_PROJECT"],
-            "type": "INTEGER",
-            "default": INHOUSE_CARRIER_THRESHOLDS_DEFAULT.strict,
-            "label": "SV in-house carriers strict GRCh37",
-            "description": (
+        ),
+        PluginAppSettingDef(
+            name="sv_inhouse_carriers_strict_37",
+            scope=SODAR_CONSTANTS["APP_SETTING_SCOPE_PROJECT"],
+            type="INTEGER",
+            default=INHOUSE_CARRIER_THRESHOLDS_DEFAULT.strict,
+            label="SV in-house carriers strict GRCh37",
+            description=(
                 "Maximal number of carriers in the SV in-house database used by the "
                 '"strict" SV frequency preset for GRCh37 cases'
             ),
-        },
-        "sv_inhouse_carriers_strict_38": {
-            "scope": SODAR_CONSTANTS["APP_SETTING_SCOPE_PROJECT"],
-            "type": "INTEGER",
-            "default": INHOUSE_CARRIER_THRESHOLDS_DEFAULT.strict,
-            "label": "SV in-house carriers strict GRCh38",
-            "description": (
+        ),
+        PluginAppSettingDef(
+            name="sv_inhouse_carriers_strict_38",
+            scope=SODAR_CONSTANTS["APP_SETTING_SCOPE_PROJECT"],
+            type="INTEGER",
+            default=INHOUSE_CARRIER_THRESHOLDS_DEFAULT.strict,
+            label="SV in-house carriers strict GRCh38",
+            description=(
                 "Maximal number of carriers in the SV in-house database used by the "
                 '"strict" SV frequency preset for GRCh38 cases'
             ),
-        },
-        "sv_inhouse_carriers_relaxed_37": {
-            "scope": SODAR_CONSTANTS["APP_SETTING_SCOPE_PROJECT"],
-            "type": "INTEGER",
-            "default": INHOUSE_CARRIER_THRESHOLDS_DEFAULT.relaxed,
-            "label": "SV in-house carriers relaxed GRCh37",
-            "description": (
+        ),
+        PluginAppSettingDef(
+            name="sv_inhouse_carriers_relaxed_37",
+            scope=SODAR_CONSTANTS["APP_SETTING_SCOPE_PROJECT"],
+            type="INTEGER",
+            default=INHOUSE_CARRIER_THRESHOLDS_DEFAULT.relaxed,
+            label="SV in-house carriers relaxed GRCh37",
+            description=(
                 "Maximal number of carriers in the SV in-house database used by the "
                 '"relaxed" SV frequency preset for GRCh37 cases'
             ),
-        },
-        "sv_inhouse_carriers_relaxed_38": {
-            "scope": SODAR_CONSTANTS["APP_SETTING_SCOPE_PROJECT"],
-            "type": "INTEGER",
-            "default": INHOUSE_CARRIER_THRESHOLDS_DEFAULT.relaxed,
-            "label": "SV in-house carriers relaxed GRCh38",
-            "description": (
+        ),
+        PluginAppSettingDef(
+            name="sv_inhouse_carriers_relaxed_38",
+            scope=SODAR_CONSTANTS["APP_SETTING_SCOPE_PROJECT"],
+            type="INTEGER",
+            default=INHOUSE_CARRIER_THRESHOLDS_DEFAULT.relaxed,
+            label="SV in-house carriers relaxed GRCh38",
+            description=(
                 "Maximal number of carriers in the SV in-house database used by the "
                 '"relaxed" SV frequency preset for GRCh38 cases'
             ),
-        },
-    }
+        ),
+    ]
 
     #: Additional columns to display for the projects.
     project_list_columns = {

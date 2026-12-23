@@ -4,7 +4,7 @@ import gzip
 import re
 
 from bs4 import BeautifulSoup
-from projectroles.plugins import get_backend_api
+from projectroles.plugins import PluginAPI
 import requests
 
 from .file_export import CaseExporterVcf
@@ -16,7 +16,7 @@ DISTILLER_POST_URL = "https://www.mutationdistiller.org/QE/MT/MTQE_start.cgi"
 def submit_distiller(job):
     """Submit a case to MutationDistiller"""
     job.mark_start()
-    timeline = get_backend_api("timeline_backend")
+    timeline = PluginAPI().get_backend_api("timeline_backend")
     if timeline:
         tl_event = timeline.add_event(
             project=job.project,
@@ -87,7 +87,7 @@ CADD_POST_URL = "https://cadd.gs.washington.edu/upload"
 def submit_cadd(job):
     """Submit a case to CADD"""
     job.mark_start()
-    timeline = get_backend_api("timeline_backend")
+    timeline = PluginAPI().get_backend_api("timeline_backend")
     if timeline:
         tl_event = timeline.add_event(
             project=job.project,
@@ -153,7 +153,7 @@ SPANR_MAX_LINES = 40
 def submit_spanr(job):
     """Submit a case to SPANR."""
     job.mark_start()
-    timeline = get_backend_api("timeline_backend")
+    timeline = PluginAPI().get_backend_api("timeline_backend")
     if timeline:
         tl_event = timeline.add_event(
             project=job.project,

@@ -223,8 +223,8 @@ THIRD_PARTY_APPS = [
     "crispy_bootstrap4",
     "rules.apps.AutodiscoverRulesConfig",
     "djangoplugins",
-    "pagedown",
-    "markupfield",
+    "martor",  # For markdown
+    "markupfield",  # Still needed for sodar-core migrations
     "rest_framework",
     "knox",
     "social_django",  # For OIDC authentication
@@ -242,6 +242,7 @@ THIRD_PARTY_APPS = [
     "dj_iconify.apps.DjIconifyConfig",
     "drf_spectacular",
     "drf_spectacular_sidecar",
+    "axes",  # Login security
 ]
 
 # Apps specific for this project go here.
@@ -309,6 +310,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "axes.middleware.AxesMiddleware",  # Should be the last one on the list
 ]
 
 # MIGRATIONS CONFIGURATION
@@ -419,9 +421,6 @@ SITE_ID = 1
 
 # See: https://docs.djangoproject.com/en/dev/ref/settings/#use-i18n
 USE_I18N = True
-
-# See: https://docs.djangoproject.com/en/dev/ref/settings/#use-l10n
-USE_L10N = True
 
 # See: https://docs.djangoproject.com/en/dev/ref/settings/#use-tz
 USE_TZ = True
@@ -536,7 +535,7 @@ AUTHENTICATION_BACKENDS = [
     "rules.permissions.ObjectPermissionBackend",
     "django.contrib.auth.backends.ModelBackend",
     "django_su.backends.SuBackend",
-]
+]  # NOTE: django-axes is prepended after the LDAP/OIDC setup
 
 # Some really nice defaults
 
@@ -781,8 +780,31 @@ else:
     PROJECTROLES_CUSTOM_CSS_INCLUDES = []
 
 
+# Martor (Markdown editor used by sodar-core)
+# ------------------------------------------------------------------------------
+
+MARTOR_THEME = env.str("MARTOR_THEME", "bootstrap")
+MARTOR_ENABLE_LABEL = env.bool("MARTOR_ENABLE_LABEL", True)
+MARTOR_ENABLE_CONFIGS = {
+    "imgur": env.str("MARTOR_ENABLE_CONFIG_IMGUR", "false"),
+    "mention": env.str("MARTOR_ENABLE_CONFIG_MENTION", "false"),
+    "jquery": env.str("MARTOR_ENABLE_CONFIG_JQUERY", "false"),
+    "living": env.str("MARTOR_ENABLE_CONFIG_LIVING", "true"),
+    "spellcheck": env.str("MARTOR_ENABLE_CONFIG_SPELLCHECK", "false"),
+    "hljs": env.str("MARTOR_ENABLE_CONFIG_HLJS", "false"),
+}
+MARTOR_PREVIEW_PLACEHOLDER = env.str("MARTOR_PREVIEW_PLACEHOLDER", "Markdown preview")
+# By default, martor loads bootstrap v5; use sodar-core's theme for bootstrap v4 instead.
+MARTOR_ALTERNATIVE_CSS_FILE_THEME = env.str(
+    "MARTOR_ALTERNATIVE_CSS_FILE_THEME", "projectroles/css/martor_theme.css"
+)
+MARTOR_ENABLE_ADMIN_CSS = env.bool("MARTOR_ENABLE_ADMIN_CSS", False)
+
+
 # Django Rest Framework and Related Settings
 # ------------------------------------------------------------------------------
+
+KNOX_TOKEN_MODEL = "tokens.SODARAuthToken"
 
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": (
@@ -1003,6 +1025,35 @@ if ENABLE_OIDC:
     SOCIAL_AUTH_OIDC_KEY = env.str("SOCIAL_AUTH_OIDC_KEY", "CHANGEME")
     SOCIAL_AUTH_OIDC_SECRET = env.str("SOCIAL_AUTH_OIDC_SECRET", "CHANGEME")
     SOCIAL_AUTH_OIDC_USERNAME_KEY = env.str("SOCIAL_AUTH_OIDC_USERNAME_KEY", "username")
+
+
+# Django-Axes
+# ------------------------------------------------------------------------------
+
+# NOTE: Axes backend should be the first backend in the list
+AUTHENTICATION_BACKENDS = ["axes.backends.AxesBackend", *AUTHENTICATION_BACKENDS]
+
+# Enable django-axes
+AXES_ENABLED = env.bool("AXES_ENABLED", False)
+
+if AXES_ENABLED:
+    # Number of login attempts allowed before a record is created
+    AXES_FAILURE_LIMIT = env.int("AXES_FAILURE_LIMIT", 5)
+    # Lock out user at failure if True
+    AXES_LOCK_OUT_AT_FAILURE = env.bool("AXES_LOCK_OUT_AT_FAILURE", False)
+    # Cooloff time for failure lock-out in hours
+    AXES_COOLOFF_TIME = env.int("AXES_COOLOFF_TIME", None)
+    # Lockout parameters
+    AXES_LOCKOUT_PARAMETERS = env.list(
+        "AXES_LOCKOUT_PARAMETERS", default=["ip_address", "username"]
+    )
+    # Only enable lock for admin site if True
+    AXES_ONLY_ADMIN_SITE = env.bool("AXES_ONLY_ADMIN_SITE", False)
+    # For GDPR compliance, disable storing IP addresses (sodar-core convention, not an
+    # Axes setting)
+    AXES_DISABLE_CLIENT_IP_STORAGE = env.bool("AXES_DISABLE_CLIENT_IP_STORAGE", True)
+    if AXES_DISABLE_CLIENT_IP_STORAGE:
+        AXES_CLIENT_IP_CALLABLE = lambda x: None  # noqa: E731
 
 
 # STORAGE CONFIGURATION

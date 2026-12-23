@@ -21,7 +21,7 @@ from django.db import transaction
 from django.db.models import Q
 from django.utils import timezone
 from intervaltree import Interval, IntervalTree
-from projectroles.plugins import get_backend_api
+from projectroles.plugins import PluginAPI
 from projectroles.templatetags.projectroles_common_tags import get_app_setting
 import psutil
 from sqlalchemy import delete
@@ -550,7 +550,7 @@ def _build_bg_sv_set_impl(
 
     log("Obtain IDs of cases marked for exclusion")
     excluded_case_ids = set([])
-    for case in Case.objects.prefetch_related("project").iterator():
+    for case in Case.objects.select_related("project").iterator():
         if get_app_setting("variants", "exclude_from_inhouse_db", project=case.project):
             excluded_case_ids.add(case.id)
 
@@ -612,7 +612,7 @@ def build_bg_sv_set(
 ) -> BackgroundSvSet:
     """Construct a new ``BackgroundSvSet``"""
     job.mark_start()
-    timeline = get_backend_api("timeline_backend")
+    timeline = PluginAPI().get_backend_api("timeline_backend")
     if timeline:
         tl_event = timeline.add_event(
             project=None,
@@ -677,7 +677,7 @@ def cleanup_bg_sv_sets(
     """Cleanup old background SV sets"""
     timeout_hours = timeout_hours or settings.SV_CLEANUP_BUILDING_SV_SETS
     job.mark_start()
-    timeline = get_backend_api("timeline_backend")
+    timeline = PluginAPI().get_backend_api("timeline_backend")
     if timeline:
         tl_event = timeline.add_event(
             project=None,

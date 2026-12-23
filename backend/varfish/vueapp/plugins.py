@@ -1,5 +1,5 @@
 # Projectroles dependency
-from projectroles.plugins import SiteAppPluginPoint
+from projectroles.plugins import PluginAppSettingDef, SiteAppPluginPoint
 
 
 class SiteAppPlugin(SiteAppPluginPoint):
@@ -26,27 +26,27 @@ class SiteAppPlugin(SiteAppPluginPoint):
     #: Required permission for displaying the app
     app_permission = "varfish.vueapp.nonexisting"
 
-    app_settings = {
-        "filtration_inline_help": {
-            "label": "Variant Filtration Inline Help",
-            "scope": "USER",
-            "type": "BOOLEAN",
-            "default": True,
-            "description": "Show inline help in filtration forms",
-            "user_modifiable": True,
-            "local": True,
-        },
-        "filtration_complexity_mode": {
-            "label": "Variant Filtration UI Complexity",
-            "scope": "USER",
-            "type": "STRING",
-            "options": ["simple", "normal", "advanced", "dev"],
-            "default": "simple",
-            "description": "Select complexity of filtration control",
-            "user_modifiable": True,
-            "local": True,
-        },
-    }
+    app_settings = [
+        PluginAppSettingDef(
+            name="filtration_inline_help",
+            label="Variant Filtration Inline Help",
+            scope="USER",
+            type="BOOLEAN",
+            default=True,
+            description="Show inline help in filtration forms",
+            user_modifiable=True,
+        ),
+        PluginAppSettingDef(
+            name="filtration_complexity_mode",
+            label="Variant Filtration UI Complexity",
+            scope="USER",
+            type="STRING",
+            options=["simple", "normal", "advanced", "dev"],
+            default="simple",
+            description="Select complexity of filtration control",
+            user_modifiable=True,
+        ),
+    ]
 
     def get_messages(self, user=None):
         _ = user

@@ -18,7 +18,10 @@ def import_sites(apps, schema_editor):
 
         # Import the sites
         ReferenceSite.objects.from_csv(
-            os.path.join(os.path.dirname(__file__), "../data/grch38_sites.tsv"), delimiter="\t"
+            os.path.join(os.path.dirname(__file__), "../data/grch38_sites.tsv"),
+            delimiter="\t",
+            drop_constraints=False,  # not allowed inside a transaction
+            drop_indexes=False,
         )
 
         # Verify the import

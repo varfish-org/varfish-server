@@ -30,15 +30,15 @@ class TestPathwayQuery(QueryTestBase):
     def test_kegginfo_ensembl_query(self):
         created = EnsemblToKeggFactory.create()
         obj = self.run_get_query(KeggInfo, {"id": created.kegginfo_id})
-        self.assertEquals(obj.name, created.kegginfo.name)
+        self.assertEqual(obj.name, created.kegginfo.name)
 
     def test_kegginfo_refseq_query(self):
         created = RefseqToKeggFactory.create()
         other = EnsemblToKeggFactory.create(gene_id=created.gene_id)
         obj = self.run_get_query(KeggInfo, {"id": created.kegginfo_id})
-        self.assertEquals(obj.name, created.kegginfo.name)
+        self.assertEqual(obj.name, created.kegginfo.name)
         obj = self.run_get_query(KeggInfo, {"id": other.kegginfo_id})
-        self.assertEquals(obj.name, other.kegginfo.name)
+        self.assertEqual(obj.name, other.kegginfo.name)
 
     def test_kegginfo_fail(self):
         created = KeggInfoFactory.create()

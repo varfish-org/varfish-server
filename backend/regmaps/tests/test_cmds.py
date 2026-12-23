@@ -83,12 +83,12 @@ class CollectionImportImplTest(TestCase):
                 "version": "v0.0.20201022",
             }
         ]
-        self.assertEquals(expected, vals)
+        self.assertEqual(expected, vals)
 
         keys = ["title", "short_title", "slug"]
         vals = [{k: v[k] for k in keys} for v in map(vars, RegMap.objects.all())]
         expected = [{"short_title": "Macrophages", "slug": "MA", "title": "Macrophages"}]
-        self.assertEquals(expected, vals)
+        self.assertEqual(expected, vals)
 
         keys = ["title", "short_title", "slug"]
         vals = [{k: v[k] for k in keys} for v in map(vars, RegElementType.objects.all())]
@@ -96,7 +96,7 @@ class CollectionImportImplTest(TestCase):
             {"short_title": "Enhancer", "slug": "enhancer", "title": "Enhancer"},
             {"short_title": "Promoter", "slug": "promoter", "title": "Promoter"},
         ]
-        self.assertEquals(expected, vals)
+        self.assertEqual(expected, vals)
 
         keys = [
             "release",
@@ -125,7 +125,7 @@ class CollectionImportImplTest(TestCase):
                 "start": 223124,
             },
         ]
-        self.assertEquals(expected, vals)
+        self.assertEqual(expected, vals)
 
         keys = [
             "release",
@@ -158,4 +158,4 @@ class CollectionImportImplTest(TestCase):
                 "start2": 223124,
             }
         ]
-        self.assertEquals(expected, vals)
+        self.assertEqual(expected, vals)

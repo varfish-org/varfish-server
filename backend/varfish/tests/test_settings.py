@@ -11,15 +11,9 @@ from django.test import SimpleTestCase
 #: The ``backend`` directory, from which settings modules are importable.
 BACKEND_DIR = pathlib.Path(__file__).resolve().parents[2]
 
-#: Loads a settings module with Django deprecation warnings turned into errors and prints
-#: the configured storage backends as JSON.
+#: Loads a settings module and prints the configured storage backends as JSON.
 STORAGES_SCRIPT = """
 import json
-import warnings
-
-from django.utils.deprecation import RemovedInDjango51Warning
-
-warnings.simplefilter("error", RemovedInDjango51Warning)
 
 from django.conf import settings
 

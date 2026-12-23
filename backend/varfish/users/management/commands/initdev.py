@@ -25,7 +25,7 @@ from django.db import transaction
 from django.template import Context, Template
 from google.protobuf.json_format import ParseDict, ParseError
 import phenopackets
-from projectroles.app_settings import AppSettingAPI
+from projectroles.app_settings import APP_SETTING_SCOPE_PROJECT, AppSettingAPI
 from projectroles.models import PROJECT_ROLE_OWNER, Project, Role, RoleAssignment
 import yaml
 
@@ -280,7 +280,9 @@ class Command(BaseCommand):
             # Ensure the settings are configured as needed.  We use the ``backend/``
             # path as the data path.
             app_settings = AppSettingAPI()
-            project_settings = app_settings.get_all(project=project, user=None)
+            project_settings = app_settings.get_all_by_scope(
+                APP_SETTING_SCOPE_PROJECT, project=project
+            )
             setting_value = {
                 "import_data_protocol": "file",
                 "import_data_host": "",
@@ -289,7 +291,7 @@ class Command(BaseCommand):
                 "import_data_user": "",
             }
             for setting_name, value in setting_value.items():
-                if project_settings.get(setting_name) != value:
+                if project_settings.get(f"settings.cases_import.{setting_name}") != value:
                     app_settings.set(
                         plugin_name="cases_import",
                         setting_name=setting_name,

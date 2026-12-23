@@ -9,15 +9,16 @@ altamisa = "~=0.3.0"
 attrs = "~=25.3"
 beautifulsoup4 = "~=4.15"
 cattrs = "*"
-django = "==4.2.30"  # same as django-sodar-core; never updated automatically (#2806)
+django = "==5.2.20"  # same as django-sodar-core; never updated automatically (#2806)
 django-clone = "*"
 django-csp = "*"
 django-cryptographic-fields-bihealth = "~=0.6.0"
 django-debug-toolbar = "*"
+django-docs = "~=0.3.3"  # serves the manual under /manual/
 django-extensions = "~=4.1"
-django-postgres-copy = "~=2.3.5"  # there are issues above 2.3
+django-postgres-copy = "~=2.8"
 django-plugins-bihealth = "~=0.5.2"
-django-sodar-core = "==1.0.6"  # never updated automatically (#2806)
+django-sodar-core = "==1.5.2"  # never updated automatically (#2806)
 django-su = "~=1.0.0"
 djangorestframework = "~=3.15"
 djproxy = "~=2.3"
@@ -38,7 +39,7 @@ pysam = "~=0.24"
 python-dateutil = "~=2.9"
 python-dotenv = "~=1.2"
 pyyaml = "~=6.0"
-redis = "~=7.2"
+redis = "~=8.1"
 requests = "==2.34.2"
 requests-http-signature = "~=0.2.0"
 sentry-sdk = "~=2.73"
@@ -84,7 +85,7 @@ parameterized = "~=0.9.0"
 protolint-bin = "*"
 requests-mock = "~=1.9"
 selenium = "*"
-snapshottest = "*"
+snapshottest = "==1.0.0a1"  # 0.6.0 imports the "imp" module removed in Python 3.12
 tblib = "~=3.2.2"
 types-protobuf = "*"
 # packages for local development
@@ -113,4 +114,4 @@ django-storages = "*"
 django_redis = "*"
 
 [requires]
-python_version = "3.11"
+python_version = "3.12"

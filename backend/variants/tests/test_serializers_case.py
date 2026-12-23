@@ -39,7 +39,7 @@ class TestCaseSerializer(TestCase):
         self.assertTrue(serializer.is_valid())
         instance = serializer.save()
         self.case.refresh_from_db()
-        self.assertEquals(instance.presetset.sodar_uuid, self.presetset.sodar_uuid)
+        self.assertEqual(instance.presetset.sodar_uuid, self.presetset.sodar_uuid)
 
     def test_update_with_empty_presetset(self):
         serializer = CaseSerializer(self.case, data={"presetset": None}, partial=True)
@@ -56,4 +56,4 @@ class TestCaseSerializer(TestCase):
         self.assertTrue(serializer.is_valid())
         serializer.save()
         self.case.refresh_from_db()
-        self.assertEquals(self.case.presetset.sodar_uuid, presetset_other.sodar_uuid)
+        self.assertEqual(self.case.presetset.sodar_uuid, presetset_other.sodar_uuid)

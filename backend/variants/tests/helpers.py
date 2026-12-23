@@ -1,7 +1,7 @@
 """Common helper code for tests"""
 
 from django.test import RequestFactory
-from projectroles.tests.test_permissions import ProjectPermissionTestBase
+from projectroles.tests.base import ProjectPermissionTestBase
 from test_plus.test import TestCase
 
 from beaconsite.models import Site
@@ -58,7 +58,7 @@ class QueryTestBase(TestBase):
     def run_filter_query(self, model, query_data, length):
         """Run query using ``filter()``."""
         results = model.objects.filter(**query_data)
-        self.assertEquals(length, len(results))
+        self.assertEqual(length, len(results))
         return results
 
 
@@ -132,7 +132,7 @@ class SupportQueryTestBase(TestBase):
                 fetch_case_and_query()
         else:
             results = list(fetch_case_and_query())
-            self.assertEquals(length, len(results))
+            self.assertEqual(length, len(results))
             return results
 
     def run_count_query(
@@ -147,7 +147,7 @@ class SupportQueryTestBase(TestBase):
                 fetch_case_and_query()
         else:
             result = fetch_case_and_query()
-            self.assertEquals(length, result)
+            self.assertEqual(length, result)
             return result
 
 

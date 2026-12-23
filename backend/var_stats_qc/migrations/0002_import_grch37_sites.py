@@ -8,7 +8,10 @@ from django.db import migrations
 def import_sites(apps, _schema_editor):
     ReferenceSite = apps.get_model("var_stats_qc", "ReferenceSite")
     ReferenceSite.objects.from_csv(
-        os.path.join(os.path.dirname(__file__), "../data/grch37_sites.tsv"), delimiter="\t"
+        os.path.join(os.path.dirname(__file__), "../data/grch37_sites.tsv"),
+        delimiter="\t",
+        drop_constraints=False,  # not allowed inside the migration's transaction
+        drop_indexes=False,
     )
 
 

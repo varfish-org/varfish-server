@@ -1,5 +1,5 @@
 from django.urls import reverse
-from projectroles.tests.test_permissions import ProjectPermissionTestBase
+from projectroles.tests.base import ProjectPermissionTestBase
 
 from genepanels.models import GenePanelState
 from genepanels.tests.factories import GenePanelFactory

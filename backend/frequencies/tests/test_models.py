@@ -31,7 +31,7 @@ class TestFrequencyQuery(QueryTestBase):
     def test_frequency_exac(self):
         created, query = self.create(ExacFactory)
         obj = self.run_get_query(Exac, query)
-        self.assertEquals(obj.start, created.start)
+        self.assertEqual(obj.start, created.start)
 
     def test_frequency_exac_fail(self):
         created, query = self.create(ExacFactory)
@@ -44,7 +44,7 @@ class TestFrequencyQuery(QueryTestBase):
     def test_frequency_thousand_genomes(self):
         created, query = self.create(ThousandGenomesFactory)
         obj = self.run_get_query(ThousandGenomes, query)
-        self.assertEquals(obj.start, created.start)
+        self.assertEqual(obj.start, created.start)
 
     def test_frequency_thousand_genomes_fail(self):
         created, query = self.create(ThousandGenomesFactory)
@@ -57,7 +57,7 @@ class TestFrequencyQuery(QueryTestBase):
     def test_frequency_gnomad_exomes(self):
         created, query = self.create(GnomadExomesFactory)
         obj = self.run_get_query(GnomadExomes, query)
-        self.assertEquals(obj.start, created.start)
+        self.assertEqual(obj.start, created.start)
 
     def test_frequency_gnomad_exomes_fail(self):
         created, query = self.create(GnomadExomesFactory)
@@ -70,7 +70,7 @@ class TestFrequencyQuery(QueryTestBase):
     def test_frequency_gnomad_genomes(self):
         created, query = self.create(GnomadGenomesFactory)
         obj = self.run_get_query(GnomadGenomes, query)
-        self.assertEquals(obj.start, created.start)
+        self.assertEqual(obj.start, created.start)
 
     def test_frequency_gnomad_genomes_fail(self):
         created, query = self.create(GnomadGenomesFactory)

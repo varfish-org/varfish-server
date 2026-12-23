@@ -136,14 +136,14 @@ class TestSvQueryRetrieveUpdateDestroyAjaxView(ApiViewTestBase):
         expected.assert_matches(res_json)
 
     def test_delete(self):
-        self.assertEquals(SvQuery.objects.count(), 1)
+        self.assertEqual(SvQuery.objects.count(), 1)
         url = reverse(
             "svs:ajax-svquery-retrieveupdatedestroy", kwargs={"svquery": self.svquery.sodar_uuid}
         )
         with self.login(self.superuser):
             response = self.client.delete(url)
         self.assertEqual(response.status_code, 204)
-        self.assertEquals(SvQuery.objects.count(), 0)
+        self.assertEqual(SvQuery.objects.count(), 0)
 
 
 class TestTestSvQueryResultSetListAjaxView(ApiViewTestBase):

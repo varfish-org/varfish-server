@@ -34,7 +34,7 @@ class ProjectAppPlugin(ProjectAppPluginPoint):
     search_types = []
 
     #: No settings for this app.
-    app_settings = {}
+    app_settings = []
 
     def get_object_link(self, model_str, uuid):
         """

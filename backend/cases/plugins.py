@@ -34,7 +34,7 @@ class ProjectAppPlugin(ProjectAppPluginPoint):
     details_template = "cases/_details_card.html"
 
     #: No settings for this app.
-    app_settings = {}
+    app_settings = []
 
     #: Position in plugin ordering
     plugin_ordering = 10
